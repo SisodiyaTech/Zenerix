@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // WorkSection.jsx — All Categories in Dedicated Sections
 // Styled with Tailwind CSS (Zero external CSS dependency)

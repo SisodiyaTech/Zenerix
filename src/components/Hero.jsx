@@ -1,13 +1,18 @@
+'use client';
+
 // ============================================================
-// Hero Section Component — Emerald Edition (Optimized)
+// Hero Section Component — Emerald Edition (Next.js)
 // Styled with Tailwind CSS (Zero external CSS dependency)
 // ============================================================
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { Play } from 'lucide-react';
+import { useShowreel } from './ClientShell';
 
 export default function Hero({ onWatchShowreel }) {
+  const { openShowreel } = useShowreel();
+  const handleShowreel = onWatchShowreel || openShowreel;
   const heroRef = useRef(null);
   const eyebrowRef = useRef(null);
   const line1Ref = useRef(null);
@@ -111,14 +116,14 @@ export default function Hero({ onWatchShowreel }) {
         >
           <button
             className="inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-7 py-4 rounded transition-all shadow-[0_0_20px_rgba(6,214,160,0.3)] hover:shadow-[0_0_35px_rgba(6,214,160,0.6)] hover:-translate-y-0.5 cursor-pointer"
-            onClick={onWatchShowreel}
+            onClick={handleShowreel}
             data-cursor="play"
           >
             <Play size={14} fill="currentColor" strokeWidth={0} />
             <span>Watch Showreel</span>
           </button>
           <Link
-            to="/demo"
+            href="/demo"
             className="inline-flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-wider text-[#E6FBF6] bg-[#141E1B] hover:bg-[#1A2824] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 px-7 py-4 rounded transition-all hover:-translate-y-0.5 cursor-pointer"
           >
             Explore Portfolio

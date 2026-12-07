@@ -1,9 +1,12 @@
+'use client';
+
 // ============================================================
-// Navbar Component — Emerald Brand Edition
-// Styled with Tailwind CSS & React Router DOM
+// Navbar Component — Emerald Brand Edition (Next.js)
+// Styled with Tailwind CSS & Next.js Navigation
 // ============================================================
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 
 const navLinks = [
@@ -21,8 +24,8 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
   const hidden = useRef(false);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     // Entrance animation
@@ -57,17 +60,17 @@ export default function Navbar() {
     setMenuOpen(false);
 
     if (link.isRoute) {
-      if (link.to === '/' && location.pathname === '/') {
+      if (link.to === '/' && pathname === '/') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        navigate(link.to);
+        router.push(link.to);
       }
       return;
     }
 
     // Anchor navigation
-    if (location.pathname !== '/') {
-      navigate(`/${link.to}`);
+    if (pathname !== '/') {
+      router.push(`/${link.to}`);
     } else {
       const target = document.querySelector(link.to);
       if (target) {
@@ -79,8 +82,8 @@ export default function Navbar() {
   const handleBrandClick = (e) => {
     e.preventDefault();
     setMenuOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (pathname !== '/') {
+      router.push('/');
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -92,13 +95,13 @@ export default function Navbar() {
         ref={navRef}
         style={{ opacity: 0 }}
         className={`fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 sm:px-10 lg:px-16 transition-all duration-400 ${
-          scrolled || location.pathname === '/demo' || location.pathname === '/work'
+          scrolled || pathname === '/demo' || pathname === '/work'
             ? 'bg-[#070A09]/90 backdrop-blur-xl border-b border-[#E6FBF6]/10 py-3.5 shadow-2xl'
             : 'bg-transparent py-5 border-b border-transparent'
         }`}
       >
         <Link
-          to="/"
+          href="/"
           onClick={handleBrandClick}
           className="group flex items-center gap-2.5 shrink-0"
         >
@@ -120,8 +123,8 @@ export default function Navbar() {
             const isActive =
               link.isRoute &&
               (link.to === '/'
-                ? location.pathname === '/'
-                : location.pathname === '/demo' || location.pathname === '/work');
+                ? pathname === '/'
+                : pathname === '/demo' || pathname === '/work');
             return (
               <li key={link.label}>
                 <a
@@ -195,8 +198,8 @@ export default function Navbar() {
           const isActive =
             link.isRoute &&
             (link.to === '/'
-              ? location.pathname === '/'
-              : location.pathname === '/demo' || location.pathname === '/work');
+              ? pathname === '/'
+              : pathname === '/demo' || pathname === '/work');
           return (
             <a
               key={link.label}

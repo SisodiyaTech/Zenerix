@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Video Modal — Full-screen Google Drive video player (Optimized)
 // Styled with Tailwind CSS (Zero external CSS dependency)

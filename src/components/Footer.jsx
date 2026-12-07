@@ -1,8 +1,11 @@
+'use client';
+
 // ============================================================
-// Footer Component — Emerald Edition
+// Footer Component — Emerald Edition (Next.js)
 // Styled with Tailwind CSS (Zero external CSS dependency)
 // ============================================================
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { contact } from '../data/projects';
 
 const quickLinks = [
@@ -23,18 +26,18 @@ const socials = [
 ];
 
 export default function Footer() {
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const handleNav = (e, link) => {
     e.preventDefault();
     if (link.isRoute) {
-      navigate(link.href);
+      router.push(link.href);
       return;
     }
 
-    if (location.pathname !== '/') {
-      navigate(`/${link.href}`);
+    if (pathname !== '/') {
+      router.push(`/${link.href}`);
     } else {
       const target = document.querySelector(link.href);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -43,8 +46,8 @@ export default function Footer() {
 
   const handleBrandClick = (e) => {
     e.preventDefault();
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (pathname !== '/') {
+      router.push('/');
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -57,7 +60,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2 max-w-md">
             <Link
-              to="/"
+              href="/"
               onClick={handleBrandClick}
               className="inline-flex items-center gap-2.5 mb-5 cursor-pointer"
             >

@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Stats Strip + Client Logos Marquee
 // Styled with Tailwind CSS (Zero external CSS dependency)

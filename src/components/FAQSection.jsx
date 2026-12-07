@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // FAQ Section
 // Styled with Tailwind CSS (Zero external CSS dependency)

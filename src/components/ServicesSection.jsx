@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Services Section — Accordion Rows
 // Styled with Tailwind CSS (Zero external CSS dependency)

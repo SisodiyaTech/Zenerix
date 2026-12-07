@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Process Section — 3-step Horizontal Layout
 // Styled with Tailwind CSS (Zero external CSS dependency)

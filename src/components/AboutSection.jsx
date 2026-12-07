@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // About Section — Emerald Edition
 // Styled with Tailwind CSS (Zero external CSS dependency)

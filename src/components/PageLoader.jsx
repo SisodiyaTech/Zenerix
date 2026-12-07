@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Page Loader — Futuristic Emerald Zenerix Reveal
 // Styled with Tailwind CSS (Zero external CSS dependency)

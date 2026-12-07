@@ -1,3 +1,5 @@
+﻿'use client';
+
 // ============================================================
 // Contact Section — Showcase CTA & Direct Connect Hub
 // Styled with Tailwind CSS (Zero external CSS dependency)
