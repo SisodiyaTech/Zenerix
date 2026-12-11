@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <main id="main-content" className="relative pt-36 pb-28">
+    <main id="main-content" className="relative pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
       <BreadcrumbSchema
         items={[
           { name: "Home", path: "/" },
@@ -29,7 +29,7 @@ export default function TermsOfServicePage() {
         ]}
       />
 
-      <div className="max-w-[960px] mx-auto px-6 md:px-14">
+      <div className="max-w-[960px] mx-auto px-5 sm:px-8 lg:px-14">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#8AA49E] hover:text-[#06D6A0] transition-colors mb-10"

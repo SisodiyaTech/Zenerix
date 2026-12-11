@@ -81,7 +81,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   };
 
   return (
-    <main id="main-content" className="relative pt-36 pb-28">
+    <main id="main-content" className="relative pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
       <BreadcrumbSchema
         items={[
           { name: "Home", path: "/" },
@@ -94,39 +94,39 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-14">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <Link
           href="/#services"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#8AA49E] hover:text-[#06D6A0] transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#8AA49E] hover:text-[#06D6A0] transition-colors mb-8 sm:mb-10"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           All Services
         </Link>
 
         {/* Hero Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#E6FBF6]/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 pb-12 sm:pb-16 border-b border-[#E6FBF6]/10">
           <div className="lg:col-span-7">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-5 flex items-center gap-3">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-4 sm:mb-5 flex items-center gap-3">
               <span className="w-6 h-[1px] bg-[#06D6A0]/60" />
               Service {service.number} — {MICROCOPY.servicesLabel}
             </div>
-            <h1 className="font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-light leading-[1.03] tracking-[-0.025em] text-[#E6FBF6] mb-6">
+            <h1 className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] font-light leading-[1.04] tracking-[-0.025em] text-[#E6FBF6] mb-5 sm:mb-6">
               {service.title}
             </h1>
-            <p className="text-[16px] md:text-[18px] leading-relaxed text-[#8AA49E] max-w-2xl mb-10">
+            <p className="text-[15px] sm:text-[16px] md:text-[18px] leading-relaxed text-[#8AA49E] max-w-2xl mb-8 sm:mb-10">
               {service.description}
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#06D6A0] text-[#070A09] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#09D5A0] transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#06D6A0] text-[#070A09] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#09D5A0] transition-all duration-300"
               >
                 {MICROCOPY.projectCta}
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#E6FBF6]/20 text-[#E6FBF6] text-xs uppercase tracking-[0.14em] hover:border-[#06D6A0] hover:text-[#06D6A0] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#E6FBF6]/20 text-[#E6FBF6] text-xs uppercase tracking-[0.14em] hover:border-[#06D6A0] hover:text-[#06D6A0] transition-colors"
               >
                 Explore Capabilities
               </Link>
@@ -134,7 +134,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="p-8 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/85">
+            <div className="p-6 sm:p-8 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/85">
               <div className="text-[11px] uppercase tracking-[0.18em] text-[#06D6A0] mb-5">
                 Core Deliverables
               </div>

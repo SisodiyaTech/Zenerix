@@ -240,7 +240,7 @@ export default function ServicesSection() {
         {/* Header + Interactive Progress HUD */}
         <div
           ref={headerRef}
-          className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 mb-4 sm:mb-5 lg:mb-6 shrink-0"
+          className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 mb-4 sm:mb-5 lg:mb-6 shrink-0"
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
             <div className="max-w-2xl">
@@ -441,7 +441,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Swipe hint when non-pinned (mobile / short viewport) */}
-        <div className="md:hidden w-full px-6 mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#8AA49E]">
+        <div className="[@media(min-width:768px)_and_(min-height:560px)]:hidden w-full px-5 sm:px-8 mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#8AA49E]">
           <span>Swipe cards</span>
           <span className="text-[#06D6A0] font-mono">
             01 — 0{SERVICES.length}

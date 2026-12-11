@@ -13,10 +13,10 @@ const QUICK_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="pt-16 pb-12 border-t border-[#E6FBF6]/10 relative bg-[#070A09]">
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#E6FBF6]/10">
-          <div className="md:col-span-5 max-w-md space-y-4">
+    <footer className="pt-14 sm:pt-16 pb-20 sm:pb-12 border-t border-[#E6FBF6]/10 relative bg-[#070A09]">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14 border-b border-[#E6FBF6]/10">
+          <div className="sm:col-span-2 lg:col-span-5 max-w-md space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/brand/logo-mark.png"
@@ -43,7 +43,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
               Navigation
             </p>
@@ -61,7 +61,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
               Services
             </p>
@@ -79,7 +79,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
+          <div className="sm:col-span-2 lg:col-span-2 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
               Let&apos;s Connect
             </p>
@@ -89,7 +89,7 @@ export default function Footer() {
             <div className="pt-1 flex flex-col gap-2">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="text-sm text-[#E6FBF6] hover:text-[#06D6A0] transition-colors font-medium"
+                className="text-sm text-[#E6FBF6] hover:text-[#06D6A0] transition-colors font-medium break-all"
               >
                 {SITE_CONFIG.email}
               </a>
@@ -115,7 +115,7 @@ export default function Footer() {
 
         <div className="pt-8 flex flex-wrap justify-between items-center gap-4 text-xs text-[#8AA49E]">
           <p>{SITE_CONFIG.copyright}</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link
               href="/privacy-policy"
               className="hover:text-[#E6FBF6] transition-colors"

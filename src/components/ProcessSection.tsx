@@ -14,18 +14,31 @@ export default function ProcessSection() {
   const stepsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     const ctx = gsap.context(() => {
+      if (prefersReduced) {
+        gsap.set([titleRef.current, ...stepsRef.current.filter(Boolean)], {
+          y: 0,
+          opacity: 1,
+        });
+        return;
+      }
+
       gsap.fromTo(
         titleRef.current,
-        { y: 40, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 1,
+          duration: 0.9,
           ease: "power3.out",
           scrollTrigger: {
             trigger: titleRef.current,
-            start: "top 80%",
+            start: "top 85%",
+            once: true,
           },
         }
       );
@@ -34,16 +47,17 @@ export default function ProcessSection() {
         if (!step) return;
         gsap.fromTo(
           step,
-          { y: 40, opacity: 0 },
+          { y: 32, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.8,
+            duration: 0.75,
             ease: "power3.out",
-            delay: i * 0.12,
+            delay: (i % 5) * 0.08,
             scrollTrigger: {
               trigger: step,
-              start: "top 85%",
+              start: "top 88%",
+              once: true,
             },
           }
         );
@@ -55,17 +69,17 @@ export default function ProcessSection() {
 
   return (
     <section
-      className="py-16 md:py-24 border-t border-[#E6FBF6]/10 relative"
+      className="py-14 sm:py-16 md:py-24 border-t border-[#E6FBF6]/10 relative"
       id="process"
       ref={sectionRef}
     >
-      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div ref={titleRef} style={{ opacity: 0 }} className="mb-12 sm:mb-16">
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+        <div ref={titleRef} style={{ opacity: 0 }} className="mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/20 text-[0.68rem] uppercase tracking-widest text-[#06D6A0] mb-3">
             <Sparkles size={11} />
             <span>{PROCESS_DATA.badge}</span>
           </div>
-          <h2 className="font-serif text-4xl sm:text-6xl font-light tracking-tight text-[#E6FBF6]">
+          <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-[#E6FBF6]">
             {PROCESS_DATA.titlePrefix}{" "}
             <em className="italic text-[#06D6A0]">
               {PROCESS_DATA.titleAccent}
@@ -73,11 +87,11 @@ export default function ProcessSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 lg:gap-6">
           {PROCESS_DATA.steps.map((step, i) => (
             <div
               key={step.step}
-              className="bg-[#0E1513] border border-[#E6FBF6]/10 rounded-xl p-7 flex flex-col relative transition-all duration-300 hover:border-[#06D6A0]/30 hover:-translate-y-1"
+              className="bg-[#0E1513] border border-[#E6FBF6]/10 rounded-xl p-6 sm:p-7 flex flex-col relative transition-all duration-300 hover:border-[#06D6A0]/30 hover:-translate-y-1 sm:[&:nth-child(5)]:col-span-2 lg:[&:nth-child(5)]:col-span-1"
               ref={(el) => {
                 stepsRef.current[i] = el;
               }}

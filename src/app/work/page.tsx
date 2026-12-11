@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main id="main-content" className="relative pt-36 pb-28">
+    <main id="main-content" className="relative pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
       <BreadcrumbSchema
         items={[
           { name: "Home", path: "/" },
@@ -30,14 +30,14 @@ export default function WorkPage() {
         ]}
       />
 
-      <div className="max-w-[1440px] mx-auto px-6 md:px-14">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         {/* Page Header */}
-        <div className="max-w-3xl mb-16">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-5 flex items-center gap-3">
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-4 sm:mb-5 flex items-center gap-3">
             <span className="w-6 h-[1px] bg-[#06D6A0]/60" />
             {MICROCOPY.portfolioLabel}
           </div>
-          <h1 className="font-serif text-[clamp(2.8rem,5.5vw,5rem)] font-light leading-[1.03] tracking-[-0.025em] text-[#E6FBF6] mb-6">
+          <h1 className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] font-light leading-[1.04] tracking-[-0.025em] text-[#E6FBF6] mb-5 sm:mb-6">
             Digital craft built around{" "}
             <em className="italic text-[#06D6A0]">real momentum.</em>
           </h1>
@@ -49,12 +49,12 @@ export default function WorkPage() {
         </div>
 
         {/* Disciplines Showcase Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-16 sm:mb-24">
           {SERVICES.map((service) => (
             <Link
               key={service.id}
               href={`/services/${service.slug}`}
-              className="group relative flex flex-col justify-between p-8 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/75 hover:border-[#06D6A0]/45 hover:bg-[#141E1B]/80 transition-all duration-300"
+              className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/75 hover:border-[#06D6A0]/45 hover:bg-[#141E1B]/80 transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
@@ -90,7 +90,7 @@ export default function WorkPage() {
           {/* Direct Inquiry Card */}
           <Link
             href="/contact"
-            className="group relative flex flex-col justify-between p-8 rounded-2xl border border-[#06D6A0]/30 bg-gradient-to-br from-[#0E1513] via-[#141E1B] to-[#0C4137]/40 hover:border-[#06D6A0] transition-all duration-300"
+            className="group relative flex flex-col justify-between p-6 sm:p-8 rounded-2xl border border-[#06D6A0]/30 bg-gradient-to-br from-[#0E1513] via-[#141E1B] to-[#0C4137]/40 hover:border-[#06D6A0] transition-all duration-300"
           >
             <div>
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-6">
@@ -114,8 +114,8 @@ export default function WorkPage() {
         </div>
 
         {/* Process Summary Strip */}
-        <section className="rounded-3xl border border-[#E6FBF6]/10 bg-[#0E1513]/70 p-8 md:p-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <section className="rounded-2xl sm:rounded-3xl border border-[#E6FBF6]/10 bg-[#0E1513]/70 p-6 sm:p-8 md:p-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
             <div>
               <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-3">
                 {PROCESS_DATA.badge}
@@ -129,18 +129,18 @@ export default function WorkPage() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#06D6A0] text-[#070A09] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#09D5A0] transition-colors self-start md:self-auto"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#06D6A0] text-[#070A09] text-xs font-medium uppercase tracking-[0.14em] hover:bg-[#09D5A0] transition-colors self-start md:self-auto"
             >
               {MICROCOPY.projectCta}
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {PROCESS_DATA.steps.map((step) => (
               <div
                 key={step.step}
-                className="p-5 rounded-xl border border-[#E6FBF6]/10 bg-[#070A09]/60"
+                className="p-5 rounded-xl border border-[#E6FBF6]/10 bg-[#070A09]/60 sm:[&:nth-child(5)]:col-span-2 lg:[&:nth-child(5)]:col-span-1"
               >
                 <div className="text-[11px] tracking-[0.2em] text-[#06D6A0] mb-2">
                   {step.step}

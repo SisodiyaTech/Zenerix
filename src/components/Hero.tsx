@@ -15,7 +15,22 @@ export default function Hero() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     const ctx = gsap.context(() => {
+      if (prefersReduced) {
+        gsap.set(
+          [eyebrowRef.current, actionsRef.current, scrollRef.current],
+          { opacity: 1, y: 0 }
+        );
+        gsap.set([line1Ref.current, line2Ref.current, subRef.current], {
+          y: 0,
+        });
+        return;
+      }
+
       const tl = gsap.timeline({ delay: 0.75 });
 
       tl.to(eyebrowRef.current, {
@@ -56,12 +71,12 @@ export default function Hero() {
 
   return (
     <section
-      className="relative min-h-[640px] h-[100svh] flex flex-col items-start justify-end px-6 sm:px-10 lg:px-16 pb-12 sm:pb-20 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col items-start justify-end px-5 sm:px-10 lg:px-16 pt-28 sm:pt-32 pb-12 sm:pb-16 lg:pb-20 overflow-x-clip"
       id="hero"
       ref={heroRef}
     >
       {/* Background & Masked Emerald Poster */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
@@ -71,7 +86,7 @@ export default function Hero() {
         />
 
         <div
-          className="absolute -right-[5%] top-[10%] w-[55vw] max-w-[800px] h-[80vh] bg-cover bg-center opacity-20 filter blur-[1px] mix-blend-lighten pointer-events-none"
+          className="absolute -right-[12%] sm:-right-[5%] top-[8%] sm:top-[10%] w-[85vw] sm:w-[65vw] lg:w-[55vw] max-w-[800px] h-[55vh] sm:h-[75vh] lg:h-[80vh] bg-cover bg-center opacity-20 filter blur-[1px] mix-blend-lighten pointer-events-none"
           style={{
             backgroundImage: "url('/brand/hero-poster.webp')",
             maskImage:
@@ -86,20 +101,20 @@ export default function Hero() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-[950px]">
+      <div className="relative z-10 w-full max-w-[950px]">
         <div
-          className="font-sans text-xs uppercase tracking-widest text-[#06D6A0] mb-6 overflow-hidden flex items-center gap-2.5"
+          className="font-sans text-[11px] sm:text-xs uppercase tracking-widest text-[#06D6A0] mb-5 sm:mb-6 overflow-hidden flex items-center gap-2.5"
           ref={eyebrowRef}
           style={{ opacity: 0, transform: "translateY(15px)" }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#0C4137]/40 border border-[#06D6A0]/30 rounded-full backdrop-blur-md">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#06D6A0] shadow-[0_0_8px_#06D6A0] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-[#0C4137]/40 border border-[#06D6A0]/30 rounded-full backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#06D6A0] shadow-[0_0_8px_#06D6A0] animate-pulse shrink-0" />
             <span>{HERO_DATA.eyebrow}</span>
           </div>
         </div>
 
-        <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-light leading-[0.98] tracking-tight text-[#E6FBF6] mb-6">
-          <span className="block overflow-hidden">
+        <h1 className="font-serif text-[clamp(2.55rem,7vw,5.8rem)] font-light leading-[0.98] tracking-tight text-[#E6FBF6] mb-5 sm:mb-6">
+          <span className="block overflow-hidden pb-1">
             <span
               ref={line1Ref}
               className="block transform translate-y-[110%]"
@@ -107,7 +122,7 @@ export default function Hero() {
               {HERO_DATA.line1}
             </span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden pb-1">
             <span
               ref={line2Ref}
               className="block transform translate-y-[110%]"
@@ -120,27 +135,27 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="text-base sm:text-lg text-[#8AA49E] font-light max-w-2xl leading-relaxed overflow-hidden mb-10">
+        <p className="text-sm sm:text-base lg:text-lg text-[#8AA49E] font-light max-w-2xl leading-relaxed overflow-hidden mb-8 sm:mb-10">
           <span ref={subRef} className="block transform translate-y-[110%]">
             {HERO_DATA.supporting}
           </span>
         </p>
 
         <div
-          className="flex flex-wrap gap-4 items-center"
+          className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 items-stretch sm:items-center w-full sm:w-auto"
           ref={actionsRef}
           style={{ opacity: 0, transform: "translateY(15px)" }}
         >
           <Link
             href="/contact"
             data-cursor="play"
-            className="inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-7 py-4 rounded transition-all shadow-[0_0_20px_rgba(6,214,160,0.3)] hover:shadow-[0_0_35px_rgba(6,214,160,0.6)] hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-7 py-4 rounded transition-all shadow-[0_0_20px_rgba(6,214,160,0.3)] hover:shadow-[0_0_35px_rgba(6,214,160,0.6)] hover:-translate-y-0.5 cursor-pointer"
           >
             <span>{HERO_DATA.primaryCta}</span>
           </Link>
           <a
             href="#services"
-            className="inline-flex items-center gap-2 font-sans text-xs font-medium uppercase tracking-wider text-[#E6FBF6] bg-[#141E1B] hover:bg-[#1A2824] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 px-7 py-4 rounded transition-all hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 font-sans text-xs font-medium uppercase tracking-wider text-[#E6FBF6] bg-[#141E1B] hover:bg-[#1A2824] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 px-7 py-4 rounded transition-all hover:-translate-y-0.5 cursor-pointer"
           >
             {HERO_DATA.secondaryCta}
           </a>
