@@ -128,9 +128,6 @@ export default function Footer() {
             >
               Terms of Service
             </Link>
-            <a href="/llms.txt" className="hover:text-[#E6FBF6] transition-colors">
-              llms.txt
-            </a>
           </div>
         </div>
       </div>
