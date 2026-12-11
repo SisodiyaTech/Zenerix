@@ -1,0 +1,20 @@
+# Zenerix
+
+> Technology. Creativity. Possibilities.
+
+Zenerix brings technology, creativity, video production, digital marketing, and artificial intelligence together to help businesses build a strong digital presence.
+
+## Core Services
+1. Technology Solutions (/services/technology-solutions)
+2. Video Production & Editing (/services/video-production-editing)
+3. Digital Marketing (/services/digital-marketing)
+4. Creative & Branding (/services/creative-branding)
+5. AI & Automation (/services/ai-automation)
+
+## Key Pages
+- Home: /
+- Our Work: /work
+- Contact: /contact
+- Privacy Policy: /privacy-policy
+- Terms of Service: /terms-of-service
+- Full Knowledge Base: /llms-full.txt

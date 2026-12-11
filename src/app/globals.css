@@ -1,5 +1,5 @@
 /* ============================================================
-   ZENERIX MEDIA — Global Styles & Tailwind CSS v4 Setup (Next.js)
+   ZENERIX — Emerald Nocturne Editorial (Tailwind CSS v4)
    ============================================================ */
 @import "tailwindcss";
 
@@ -20,8 +20,8 @@
   --color-accent-brunswick: #0C4137;
   --color-accent-forest: #0C745B;
   --color-accent-sage: #AACBC4;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif-garamond), Georgia, serif;
+  --font-sans: var(--font-inter-sans), system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -47,15 +47,30 @@
   --transition-fast: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   font-size: 16px;
   scroll-behavior: auto;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--bg);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
@@ -64,7 +79,7 @@ body {
   font-family: var(--font-sans);
   font-weight: 300;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-image:
@@ -73,7 +88,10 @@ body {
   background-attachment: fixed;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.1;
@@ -117,10 +135,11 @@ a {
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 9998;
-  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s,
-              background-color 0.3s;
+  transition:
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s,
+    background-color 0.3s;
 }
 
 #cursor-ring.play-state {
@@ -169,36 +188,9 @@ a {
   box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
 }
 
-.whatsapp-float svg {
-  width: 26px;
-  height: 26px;
-  fill: white;
-}
-
-/* Page Loader */
-.page-loader {
-  position: fixed;
-  inset: 0;
-  background: var(--bg-darker);
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 1.8rem;
-}
-
-.loader-line {
-  width: 140px;
-  height: 2px;
-  background: rgba(230, 251, 246, 0.1);
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
+/* Loader scanline animation */
 .loader-line::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
@@ -209,14 +201,45 @@ a {
 }
 
 @keyframes loaderLine {
-  to { left: 100%; }
+  to {
+    left: 100%;
+  }
 }
 
 @keyframes reelMarquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
   animation: reelMarquee 25s linear infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.services-track-pad {
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .services-track-pad {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-track-pad {
+    padding-inline: max(4rem, calc((100vw - 1440px) / 2 + 4rem));
+  }
 }

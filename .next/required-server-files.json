@@ -54,6 +54,7 @@
       "disableStaticImages": false,
       "minimumCacheTTL": 60,
       "formats": [
+        "image/avif",
         "image/webp"
       ],
       "maximumResponseBody": 50000000,
@@ -61,7 +62,7 @@
       "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
       "contentDispositionType": "attachment",
       "remotePatterns": [],
-      "unoptimized": true
+      "unoptimized": false
     },
     "devIndicators": {
       "position": "bottom-left"
@@ -99,7 +100,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "E:\\WebProject\\Zenerix",
+    "outputFileTracingRoot": "E:\\WebProject\\Zenerix2",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -288,10 +289,10 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.mjs",
     "turbopack": {
-      "root": "E:\\WebProject\\Zenerix"
+      "root": "E:\\WebProject\\Zenerix2"
     }
   },
-  "appDir": "E:\\WebProject\\Zenerix",
+  "appDir": "E:\\WebProject\\Zenerix2",
   "relativeAppDir": "",
   "files": [
     ".next\\routes-manifest.json",

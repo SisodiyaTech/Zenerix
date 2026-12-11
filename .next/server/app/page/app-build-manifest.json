@@ -1,16 +1,24 @@
 {
   "pages": {
     "/page": [
-      "static/chunks/0f0388e06d819897.css",
-      "static/chunks/fa3d20c2b71c8d51.js",
-      "static/chunks/bc71e4a264d903fa.js",
-      "static/chunks/7d5fd19a460be294.js",
-      "static/chunks/889d10ad29770fc2.js",
-      "static/chunks/c85a7d07e7b82c9a.js",
-      "static/chunks/c20516c263ef3a09.js",
-      "static/chunks/9f8427060b631bed.js",
-      "static/chunks/f5d50f607c8f4ce8.js",
-      "static/chunks/turbopack-966264d0e9caa7f4.js"
+      "static/chunks/[root-of-the-server]__6f847903._.css",
+      "static/chunks/node_modules_c1a7a8cf._.js",
+      "static/chunks/src_31484907._.js",
+      "static/chunks/src_app_layout_tsx_0a548d63._.js",
+      "static/chunks/src_app_not-found_tsx_162800d7._.js",
+      "static/chunks/node_modules_next_dist_client_components_builtin_global-error_162800d7.js",
+      "static/chunks/src_components_bdf228da._.js",
+      "static/chunks/node_modules_lucide-react_dist_esm_icons_16e2ed43._.js",
+      "static/chunks/src_app_page_tsx_162800d7._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_57d40746._.js",
+      "static/chunks/node_modules_next_dist_compiled_react-dom_1e674e59._.js",
+      "static/chunks/node_modules_next_dist_compiled_next-devtools_index_a9cb0712.js",
+      "static/chunks/node_modules_next_dist_compiled_5150ccfd._.js",
+      "static/chunks/node_modules_next_dist_client_cf1d9188._.js",
+      "static/chunks/node_modules_next_dist_b0daae9a._.js",
+      "static/chunks/node_modules_@swc_helpers_cjs_b3dc30d6._.js",
+      "static/chunks/_a0ff3932._.js",
+      "static/chunks/turbopack-_cdba956c._.js"
     ]
   }
 }

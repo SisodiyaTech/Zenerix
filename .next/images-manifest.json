@@ -28,6 +28,7 @@
     "disableStaticImages": false,
     "minimumCacheTTL": 60,
     "formats": [
+      "image/avif",
       "image/webp"
     ],
     "maximumResponseBody": 50000000,
@@ -35,7 +36,7 @@
     "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;",
     "contentDispositionType": "attachment",
     "remotePatterns": [],
-    "unoptimized": true,
+    "unoptimized": false,
     "sizes": [
       640,
       750,
