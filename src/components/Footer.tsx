@@ -15,8 +15,8 @@ export default function Footer() {
   return (
     <footer className="pt-14 sm:pt-16 pb-20 sm:pb-12 border-t border-[#E6FBF6]/10 relative bg-[#070A09]">
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-14 border-b border-[#E6FBF6]/10">
-          <div className="sm:col-span-2 lg:col-span-5 max-w-md space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 lg:gap-12 pb-12 sm:pb-14 border-b border-[#E6FBF6]/10">
+          <div className="col-span-2 lg:col-span-5 max-w-md space-y-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <img
                 src="/brand/logo-mark.png"
@@ -43,16 +43,16 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
+          <div className="col-span-1 lg:col-span-2">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-4 sm:mb-5">
               Navigation
             </p>
-            <ul className="flex flex-col gap-3 list-none">
+            <ul className="flex flex-col gap-2.5 sm:gap-3 list-none">
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#8AA49E] hover:text-[#E6FBF6] transition-colors"
+                    className="text-[13px] sm:text-sm text-[#8AA49E] hover:text-[#E6FBF6] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -61,16 +61,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
+          <div className="col-span-1 lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-4 sm:mb-5">
               Services
             </p>
-            <ul className="flex flex-col gap-3 list-none">
+            <ul className="flex flex-col gap-2.5 sm:gap-3 list-none">
               {SERVICES.map((svc) => (
                 <li key={svc.slug}>
                   <Link
                     href={`/services/${svc.slug}`}
-                    className="text-sm text-[#8AA49E] hover:text-[#E6FBF6] transition-colors"
+                    className="text-[13px] sm:text-sm text-[#8AA49E] hover:text-[#E6FBF6] transition-colors leading-snug block"
                   >
                     {svc.title}
                   </Link>
@@ -79,8 +79,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-2 space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-5">
+          <div className="col-span-2 lg:col-span-2 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#06D6A0] mb-4 sm:mb-5">
               Let&apos;s Connect
             </p>
             <p className="text-sm text-[#8AA49E] leading-relaxed">
