@@ -136,7 +136,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-sm sm:text-base lg:text-lg text-[#8AA49E] font-light max-w-2xl leading-relaxed overflow-hidden mb-8 sm:mb-10">
-          <span ref={subRef} className="block transform translate-y-[110%]">
+          <span ref={subRef} className="block whitespace-pre-line transform translate-y-[110%]">
             {HERO_DATA.supporting}
           </span>
         </p>

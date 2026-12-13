@@ -37,7 +37,7 @@ export default function StructuredData() {
         url: baseUrl,
         image: `${baseUrl}/brand/hero-poster.webp`,
         description:
-          "We bring technology, creativity, video production, digital marketing, and artificial intelligence together to help businesses build a strong digital presence.",
+          "We combine technology, creativity, AI, and digital marketing to build powerful websites, create impactful content, and deliver smart digital solutions that grow your business. Is this conversation helpful so far?",
         provider: { "@id": `${baseUrl}/#organization` },
         hasOfferCatalog: {
           "@type": "OfferCatalog",

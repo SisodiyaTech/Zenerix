@@ -1,11 +1,13 @@
 # Zenerix — Complete Agency Knowledge Base
 
 > Tagline: Technology. Creativity. Possibilities.
-> Description: We bring technology, creativity, video production, digital marketing, and artificial intelligence together to help businesses build a strong digital presence.
+> Description: We combine technology, creativity, AI, and digital marketing to build powerful websites, create impactful content, and deliver smart digital solutions that grow your business. Is this conversation helpful so far?
 
 ## Introduction
 Your Growth Partner. More Than Just an Agency.
-Every successful business needs a strong digital presence. But turning an idea into something meaningful takes more than just one skill. That's where Zenerix comes in.
+Every successful business needs a strong digital presence. That's where Zenerix comes in.
+
+We combine technology, creativity, and innovation to build digital experiences that help businesses grow, stand out, and move forward.
 
 ## Services
 - **01. Technology Solutions**: Website Development, E-commerce Development, Web Application Development

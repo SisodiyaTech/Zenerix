@@ -15,7 +15,7 @@ export const HERO_DATA = {
   line2Prefix: "than just",
   line2Accent: "execution.",
   supporting:
-    "We bring technology, creativity, video production, digital marketing, and artificial intelligence together to help businesses build a strong digital presence. From designing engaging websites to creating impactful content and smart business solutions, we turn your ideas into digital experiences that move your business forward.",
+    "We combine technology, creativity, AI, and digital marketing to build powerful websites, create impactful content, and deliver smart digital solutions that grow your business.\nIs this conversation helpful so far?",
   primaryCta: "Let's Work Together",
   secondaryCta: "Explore Our Services",
 };
@@ -25,10 +25,9 @@ export const INTRO_DATA = {
   titleLine1: "Your Growth Partner.",
   titleAccent: "More Than Just an Agency.",
   paragraphs: [
-    "Every successful business needs a strong digital presence. But turning an idea into something meaningful takes more than just one skill.",
+    "Every successful business needs a strong digital presence.",
     "That's where Zenerix comes in.",
-    "We bring technology, creativity, and innovation together to help businesses build, grow, and stand out in an increasingly digital world.",
-    "Whether it's developing a website, creating a brand identity, or finding smarter ways to work, we're here to help you move forward.",
+    "We combine technology, creativity, and innovation to build digital experiences that help businesses grow, stand out, and move forward.",
   ],
   quote:
     "A Smarter Approach to Building Your Digital Future — creativity, technology, and strategy together.",

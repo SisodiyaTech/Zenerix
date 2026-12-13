@@ -118,7 +118,7 @@ export default function AboutSection() {
             </p>
 
             <p className="text-sm sm:text-base text-[#8AA49E] leading-relaxed mb-6">
-              {INTRO_DATA.paragraphs[2]} {INTRO_DATA.paragraphs[3]}
+              {INTRO_DATA.paragraphs.slice(2).filter(Boolean).join(" ")}
             </p>
 
             <div className="p-5 border-l-2 border-[#06D6A0] bg-[#0E1513] rounded-r-lg mb-8">
