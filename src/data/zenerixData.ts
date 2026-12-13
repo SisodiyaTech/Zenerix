@@ -20,6 +20,18 @@ export const HERO_DATA = {
   secondaryCta: "Explore Our Services",
 };
 
+export const ABOUT_DATA = {
+  badge: "About Zenerix",
+  titlePrefix: "Turning Ideas Into",
+  titleAccent: "Digital Possibilities.",
+  lead: "At Zenerix, we bring technology, creativity, and innovation together to help businesses grow in the digital world.",
+  paragraphs: [
+    "We are a creative technology agency focused on building impactful digital experiences, powerful brand identities, engaging visual content, and intelligent solutions. From website development and video production to digital marketing and AI-powered automation, we bring diverse capabilities under one roof.",
+    "Our approach is simple: understand your vision, create with purpose, and deliver solutions that make a difference. We don't just focus on what's possible today; we create with tomorrow in mind.",
+  ],
+  signature: "Zenerix — Ideas Into Impact.",
+};
+
 export const WHY_ZENERIX = {
   badge: "Why Zenerix?",
   titlePrefix: "A Smarter Approach to Building Your",

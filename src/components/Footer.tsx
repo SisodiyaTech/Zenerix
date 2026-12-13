@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
+  { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Our Work", href: "/work" },
   { label: "Contact", href: "/contact" },

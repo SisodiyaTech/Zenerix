@@ -8,6 +8,7 @@ import { useLenisScroll } from "@/components/ClientShell";
 
 const NAV_LINKS = [
   { label: "Home", to: "/", isRoute: true },
+  { label: "About Us", to: "/#about", isRoute: false, hash: "#about" },
   { label: "Services", to: "/#services", isRoute: false, hash: "#services" },
   { label: "Our Work", to: "/work", isRoute: true },
   { label: "Contact", to: "/contact", isRoute: true },
