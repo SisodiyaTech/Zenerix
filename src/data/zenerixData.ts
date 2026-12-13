@@ -167,30 +167,60 @@ export const PROCESS_DATA = {
       title: "Discover",
       description:
         "We start by understanding your business, goals, challenges, and the idea you want to bring to life.",
+      highlights: [
+        "Business & audience audit",
+        "Goal & challenge mapping",
+        "Concept feasibility check",
+      ],
+      outcome: "Clear direction & shared vision",
     },
     {
       step: "02",
       title: "Plan",
       description:
         "We define the project direction, outline the key requirements, and identify the right approach.",
+      highlights: [
+        "Scope & feature blueprint",
+        "Architecture & creative stack",
+        "Milestones & delivery plan",
+      ],
+      outcome: "Actionable project roadmap",
     },
     {
       step: "03",
       title: "Create",
       description:
         "This is where ideas take shape. We combine technology and creativity to build your solution.",
+      highlights: [
+        "UI, web & AI engineering",
+        "Brand, video & motion craft",
+        "Collaborative build sprints",
+      ],
+      outcome: "Polished digital experience",
     },
     {
       step: "04",
       title: "Deliver",
       description:
         "We review, refine, and test everything before delivering the final result.",
+      highlights: [
+        "Cross-device QA & speed check",
+        "Final polish & refinements",
+        "Smooth launch & handoff",
+      ],
+      outcome: "Production-ready launch",
     },
     {
       step: "05",
       title: "Grow",
       description:
         "The journey doesn't have to end at delivery. We help you explore improvements and take the next step as your business evolves.",
+      highlights: [
+        "Performance & growth insights",
+        "Marketing & AI optimization",
+        "Ongoing feature scaling",
+      ],
+      outcome: "Continuous digital momentum",
     },
   ],
 };
