@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ReelBand from "@/components/ReelBand";
-import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
@@ -21,7 +20,6 @@ export default function HomePage() {
     <main id="main-content" className="relative">
       <Hero />
       <ReelBand />
-      <AboutSection />
       <ServicesSection />
       <ProcessSection />
       <FAQSection />

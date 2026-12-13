@@ -20,20 +20,6 @@ export const HERO_DATA = {
   secondaryCta: "Explore Our Services",
 };
 
-export const INTRO_DATA = {
-  badge: "Introduction",
-  titleLine1: "Your Growth Partner.",
-  titleAccent: "More Than Just an Agency.",
-  paragraphs: [
-    "Every successful business needs a strong digital presence.",
-    "That's where Zenerix comes in.",
-    "We combine technology, creativity, and innovation to build digital experiences that help businesses grow, stand out, and move forward.",
-  ],
-  quote:
-    "A Smarter Approach to Building Your Digital Future — creativity, technology, and strategy together.",
-  whyLabel: "Why Zenerix?",
-};
-
 export const WHY_ZENERIX = {
   badge: "Why Zenerix?",
   titlePrefix: "A Smarter Approach to Building Your",
