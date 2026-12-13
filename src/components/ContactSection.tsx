@@ -15,6 +15,45 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface CardGlowOverlayProps {
+  hairlineRef: (el: HTMLDivElement | null) => void;
+  glareRef: (el: HTMLDivElement | null) => void;
+  variant?: "whatsapp" | "emerald";
+}
+
+function CardGlowOverlay({
+  hairlineRef,
+  glareRef,
+  variant = "emerald",
+}: CardGlowOverlayProps) {
+  const hairlineGradient =
+    variant === "whatsapp"
+      ? "via-[#25D366]/80"
+      : "via-[#06D6A0]/80";
+  const glareGradient =
+    variant === "whatsapp"
+      ? "bg-[radial-gradient(circle,rgba(37,211,102,0.16)_0%,rgba(37,211,102,0.05)_45%,transparent_72%)]"
+      : "bg-[radial-gradient(circle,rgba(6,214,160,0.18)_0%,rgba(6,214,160,0.06)_45%,transparent_72%)]";
+
+  return (
+    <div
+      className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none"
+      aria-hidden="true"
+    >
+      <div
+        ref={hairlineRef}
+        style={{ opacity: 0, transform: "scaleX(0.4)" }}
+        className={`absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent ${hairlineGradient} to-transparent origin-center`}
+      />
+      <div
+        ref={glareRef}
+        style={{ opacity: 0 }}
+        className={`w-64 h-64 -ml-32 -mt-32 rounded-full ${glareGradient} blur-md`}
+      />
+    </div>
+  );
+}
+
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -339,26 +378,15 @@ export default function ContactSection() {
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
             className="group relative bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#25D366]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(37,211,102,0.18)] will-change-transform"
           >
-            {/* Clipped interactive spotlight + top shimmer */}
-            <div
-              className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none"
-              aria-hidden="true"
-            >
-              <div
-                ref={(el) => {
-                  hairlineRefs.current[0] = el;
-                }}
-                style={{ opacity: 0, transform: "scaleX(0.4)" }}
-                className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#25D366]/80 to-transparent origin-center"
-              />
-              <div
-                ref={(el) => {
-                  glareRefs.current[0] = el;
-                }}
-                style={{ opacity: 0 }}
-                className="w-64 h-64 -ml-32 -mt-32 rounded-full bg-[radial-gradient(circle,rgba(37,211,102,0.16)_0%,rgba(37,211,102,0.05)_45%,transparent_72%)] blur-md"
-              />
-            </div>
+            <CardGlowOverlay
+              variant="whatsapp"
+              hairlineRef={(el) => {
+                hairlineRefs.current[0] = el;
+              }}
+              glareRef={(el) => {
+                glareRefs.current[0] = el;
+              }}
+            />
 
             <div
               className="relative z-10 flex justify-between items-center mb-6"
@@ -414,26 +442,14 @@ export default function ContactSection() {
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
             className="group relative bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
           >
-            {/* Clipped interactive spotlight + top shimmer */}
-            <div
-              className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none"
-              aria-hidden="true"
-            >
-              <div
-                ref={(el) => {
-                  hairlineRefs.current[1] = el;
-                }}
-                style={{ opacity: 0, transform: "scaleX(0.4)" }}
-                className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#06D6A0]/80 to-transparent origin-center"
-              />
-              <div
-                ref={(el) => {
-                  glareRefs.current[1] = el;
-                }}
-                style={{ opacity: 0 }}
-                className="w-64 h-64 -ml-32 -mt-32 rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.18)_0%,rgba(6,214,160,0.06)_45%,transparent_72%)] blur-md"
-              />
-            </div>
+            <CardGlowOverlay
+              hairlineRef={(el) => {
+                hairlineRefs.current[1] = el;
+              }}
+              glareRef={(el) => {
+                glareRefs.current[1] = el;
+              }}
+            />
 
             <div
               className="relative z-10 flex justify-between items-center mb-6"
@@ -488,26 +504,14 @@ export default function ContactSection() {
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
             className="group relative sm:col-span-2 lg:col-span-1 bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
           >
-            {/* Clipped interactive spotlight + top shimmer */}
-            <div
-              className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none"
-              aria-hidden="true"
-            >
-              <div
-                ref={(el) => {
-                  hairlineRefs.current[2] = el;
-                }}
-                style={{ opacity: 0, transform: "scaleX(0.4)" }}
-                className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#06D6A0]/80 to-transparent origin-center"
-              />
-              <div
-                ref={(el) => {
-                  glareRefs.current[2] = el;
-                }}
-                style={{ opacity: 0 }}
-                className="w-64 h-64 -ml-32 -mt-32 rounded-full bg-[radial-gradient(circle,rgba(6,214,160,0.18)_0%,rgba(6,214,160,0.06)_45%,transparent_72%)] blur-md"
-              />
-            </div>
+            <CardGlowOverlay
+              hairlineRef={(el) => {
+                hairlineRefs.current[2] = el;
+              }}
+              glareRef={(el) => {
+                glareRefs.current[2] = el;
+              }}
+            />
 
             <div
               className="relative z-10 flex justify-between items-center mb-6"

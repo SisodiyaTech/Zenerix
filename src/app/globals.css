@@ -4,47 +4,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #070A09;
-  --color-bg-darker: #040605;
-  --color-surface: #0E1513;
-  --color-surface-2: #141E1B;
-  --color-surface-3: #1A2824;
-  --color-text-polar: #E6FBF6;
-  --color-text-pure: #FFFFFF;
-  --color-muted-sage: #8AA49E;
-  --color-muted-dark: #4D645E;
-  --color-line-subtle: rgba(230, 251, 246, 0.08);
-  --color-line-emerald: rgba(6, 214, 160, 0.2);
-  --color-accent-emerald: #06D6A0;
-  --color-accent-hover: #09D5A0;
-  --color-accent-brunswick: #0C4137;
-  --color-accent-forest: #0C745B;
-  --color-accent-sage: #AACBC4;
   --font-serif: var(--font-serif-garamond), Georgia, serif;
   --font-sans: var(--font-inter-sans), system-ui, -apple-system, sans-serif;
 }
 
 :root {
   --bg: #070A09;
-  --bg-darker: #040605;
-  --surface: #0E1513;
-  --surface-2: #141E1B;
-  --surface-3: #1A2824;
   --text: #E6FBF6;
-  --text-pure: #FFFFFF;
-  --muted: #8AA49E;
-  --muted-dark: #4D645E;
-  --line: rgba(230, 251, 246, 0.08);
-  --line-emerald: rgba(6, 214, 160, 0.2);
   --accent: #06D6A0;
-  --accent-hover: #09D5A0;
   --accent-brunswick: #0C4137;
   --accent-forest: #0C745B;
-  --accent-sage: #AACBC4;
-  --accent-glow: rgba(6, 214, 160, 0.3);
-  --accent-glow-subtle: rgba(6, 214, 160, 0.08);
-  --transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -233,6 +202,13 @@
 
 .animate-marquee {
   animation: reelMarquee 25s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .loader-line::after {
+    animation: none;
+  }
 }
 
 .no-scrollbar {

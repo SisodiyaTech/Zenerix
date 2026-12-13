@@ -241,12 +241,20 @@ function HeroParticles() {
     if (!ctx) return;
 
     let animId = 0;
+    let inView = true;
     const resize = () => {
       canvas.width = canvas.clientWidth;
       canvas.height = canvas.clientHeight;
     };
     resize();
-    window.addEventListener("resize", resize);
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    } else {
+      window.addEventListener("resize", resize);
+    }
 
     const particles = Array.from({ length: 28 }, () => ({
       x: Math.random() * canvas.width,
@@ -258,6 +266,10 @@ function HeroParticles() {
     }));
 
     const render = () => {
+      if (!inView || document.hidden) {
+        animId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const p of particles) {
         p.x += p.vx;
@@ -272,10 +284,33 @@ function HeroParticles() {
       }
       animId = requestAnimationFrame(render);
     };
+
+    const syncLoop = () => {
+      if (inView && !document.hidden && !animId) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    document.addEventListener("visibilitychange", syncLoop);
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+          syncLoop();
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(canvas);
+    }
+
     animId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
+      ro?.disconnect();
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       window.removeEventListener("resize", resize);
     };
   }, []);

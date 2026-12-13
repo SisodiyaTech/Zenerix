@@ -75,6 +75,7 @@ export default function Zenerix3DLogo({ pointerRef }: Zenerix3DLogoProps) {
     let intersectionObserver: IntersectionObserver | null = null;
     let handleResize: (() => void) | null = null;
     let handleVisibility: (() => void) | null = null;
+    let handleContextLost: ((e: Event) => void) | null = null;
 
     loadThree()
       .then((THREE) => {
@@ -95,6 +96,12 @@ export default function Zenerix3DLogo({ pointerRef }: Zenerix3DLogoProps) {
         canvas.style.height = "100%";
         canvas.style.display = "block";
         canvas.style.background = "transparent";
+
+        handleContextLost = (e: Event) => {
+          e.preventDefault();
+          if (!cancelled) setWebglReady(false);
+        };
+        canvas.addEventListener("webglcontextlost", handleContextLost);
 
         container.replaceChildren(canvas);
 
@@ -215,6 +222,12 @@ export default function Zenerix3DLogo({ pointerRef }: Zenerix3DLogoProps) {
       resizeObserver?.disconnect();
       intersectionObserver?.disconnect();
       if (renderer) {
+        if (handleContextLost) {
+          renderer.domElement?.removeEventListener(
+            "webglcontextlost",
+            handleContextLost
+          );
+        }
         renderer.setAnimationLoop(null);
         renderer.dispose();
       }
@@ -229,7 +242,8 @@ export default function Zenerix3DLogo({ pointerRef }: Zenerix3DLogoProps) {
       {/* Transparent RGBA fallback while WebGL initializes or if WebGL is unavailable */}
       <img
         src="/brand/logo-full.png"
-        alt="Zenerix"
+        alt={webglReady ? "" : "Zenerix"}
+        aria-hidden={webglReady || undefined}
         className={`absolute inset-0 w-full h-full object-contain pointer-events-none select-none transition-opacity duration-500 drop-shadow-[0_0_28px_rgba(6,214,160,0.22)] ${
           webglReady ? "opacity-0" : "opacity-100"
         }`}
