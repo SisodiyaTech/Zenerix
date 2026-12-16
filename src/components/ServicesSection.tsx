@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
-  ArrowUpRight,
   Bot,
   Clapperboard,
   Code2,
@@ -345,21 +344,13 @@ export default function ServicesSection() {
 
                   {/* Card Header */}
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="mb-4">
                       <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#E6FBF6]/10 bg-[#070A09]/70">
                         <Icon size={13} className="text-[#06D6A0]" />
                         <span className="font-mono text-[11px] tracking-[0.18em] text-[#06D6A0]">
                           {service.number}
                         </span>
                       </div>
-
-                      <Link
-                        href={`/services/${service.slug}`}
-                        aria-label={`View ${service.title} details`}
-                        className="w-9 h-9 rounded-full border border-[#E6FBF6]/15 bg-[#070A09]/60 flex items-center justify-center text-[#8AA49E] group-hover:bg-[#06D6A0] group-hover:text-[#070A09] group-hover:border-[#06D6A0] transition-all duration-300"
-                      >
-                        <ArrowUpRight size={15} />
-                      </Link>
                     </div>
 
                     <h3 className="font-serif text-2xl sm:text-[1.85rem] lg:text-[2rem] font-light leading-[1.12] text-[#E6FBF6] group-hover:text-[#06D6A0] transition-colors duration-300 mb-2">
