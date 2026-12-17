@@ -280,6 +280,15 @@ export const CONTACT_PAGE_COPY = {
   closingLine: "Good things start with a conversation. Let's start yours.",
 };
 
+export const BUDGET_OPTIONS = [
+  "Under ₹25,000",
+  "₹25,000 – ₹50,000",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000 – ₹2,50,000",
+  "₹2,50,000+",
+  "Flexible / Let's Discuss",
+] as const;
+
 export const MICROCOPY = {
   loadingScreen: "Preparing Something Great...",
   servicesLabel: "What We Do",

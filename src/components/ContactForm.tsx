@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import {
+  BUDGET_OPTIONS,
   CONTACT_PAGE_COPY,
   MICROCOPY,
   SERVICES,
@@ -11,9 +12,12 @@ import {
 export default function ContactForm() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState(SERVICES[0].title);
+  const [budget, setBudget] = useState("");
   const [details, setDetails] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -21,19 +25,38 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
+    setErrorMessage("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, company, service, details }),
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          company,
+          service,
+          budget,
+          details,
+        }),
       });
-      if (!res.ok) throw new Error("Failed");
+      const data = (await res.json().catch(() => null)) as {
+        message?: string;
+      } | null;
+      if (!res.ok) {
+        setErrorMessage(data?.message || MICROCOPY.formError);
+        setStatus("error");
+        return;
+      }
       setStatus("success");
       setFullName("");
       setEmail("");
+      setPhone("");
       setCompany("");
+      setBudget("");
       setDetails("");
     } catch {
+      setErrorMessage(MICROCOPY.formError);
       setStatus("error");
     }
   };
@@ -53,7 +76,9 @@ export default function ContactForm() {
           </label>
           <input
             id="z2-fullname"
+            name="fullName"
             type="text"
+            autoComplete="name"
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -71,7 +96,9 @@ export default function ContactForm() {
           </label>
           <input
             id="z2-email"
+            name="email"
             type="email"
+            autoComplete="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -84,6 +111,26 @@ export default function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
+            htmlFor="z2-phone"
+            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+          >
+            Phone Number *
+          </label>
+          <input
+            id="z2-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            required
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="+91 98765 43210"
+            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
+          />
+        </div>
+
+        <div>
+          <label
             htmlFor="z2-company"
             className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
           >
@@ -91,14 +138,18 @@ export default function ContactForm() {
           </label>
           <input
             id="z2-company"
+            name="company"
             type="text"
+            autoComplete="organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Your brand or company"
             className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
           />
         </div>
+      </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
             htmlFor="z2-service"
@@ -108,6 +159,7 @@ export default function ContactForm() {
           </label>
           <select
             id="z2-service"
+            name="service"
             value={service}
             onChange={(e) => setService(e.target.value)}
             className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] focus:outline-none focus:border-[#06D6A0]/60"
@@ -118,6 +170,38 @@ export default function ContactForm() {
               </option>
             ))}
             <option value="Multiple Services">Multiple Services</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="z2-budget"
+            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+          >
+            Estimated Budget *
+          </label>
+          <select
+            id="z2-budget"
+            name="budget"
+            required
+            value={budget}
+            onChange={(e) => setBudget(e.target.value)}
+            className={`w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm focus:outline-none focus:border-[#06D6A0]/60 ${
+              budget ? "text-[#E6FBF6]" : "text-[#4D645E]"
+            }`}
+          >
+            <option value="" disabled className="bg-[#070A09] text-[#4D645E]">
+              Select a budget range
+            </option>
+            {BUDGET_OPTIONS.map((option) => (
+              <option
+                key={option}
+                value={option}
+                className="bg-[#070A09] text-[#E6FBF6]"
+              >
+                {option}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -150,7 +234,7 @@ export default function ContactForm() {
       {status === "error" && (
         <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-          <span>{MICROCOPY.formError}</span>
+          <span>{errorMessage || MICROCOPY.formError}</span>
         </div>
       )}
 
