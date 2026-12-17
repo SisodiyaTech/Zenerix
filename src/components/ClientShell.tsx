@@ -14,7 +14,6 @@ import Lenis from "lenis";
 
 import PageLoader from "@/components/PageLoader";
 import CustomCursor from "@/components/CustomCursor";
-import ScorpionCursor from "@/components/ScorpionCursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -134,7 +133,6 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   return (
     <LenisContext.Provider value={{ scrollTo }}>
       <PageLoader onComplete={handleLoaderComplete} />
-      <ScorpionCursor />
       <CustomCursor />
       <WhatsAppFloat />
       <div className="min-h-screen flex flex-col">
