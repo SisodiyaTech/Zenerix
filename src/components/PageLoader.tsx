@@ -71,7 +71,8 @@ export default function PageLoader({ onComplete }: { onComplete: () => void }) {
   return (
     <div
       ref={loaderRef}
-      className="fixed inset-0 bg-[#040605] z-[99999] flex flex-col items-center justify-center gap-7 select-none"
+      style={{ backgroundColor: "var(--bg-loader)" }}
+      className="fixed inset-0 z-[99999] flex flex-col items-center justify-center gap-7 select-none"
       aria-hidden="true"
     >
       <div className="flex flex-col items-center gap-4 text-center">
@@ -81,7 +82,7 @@ export default function PageLoader({ onComplete }: { onComplete: () => void }) {
           alt="Zenerix Mark"
           width={80}
           height={80}
-          className="w-16 sm:w-20 h-auto max-h-20 object-contain drop-shadow-[0_0_20px_rgba(6,214,160,0.5)]"
+          className="zenerix-brand-img w-16 sm:w-20 h-auto max-h-20 object-contain drop-shadow-[0_0_20px_rgba(6,214,160,0.4)]"
         />
         <img
           ref={wordmarkRef}
@@ -89,16 +90,16 @@ export default function PageLoader({ onComplete }: { onComplete: () => void }) {
           alt="Zenerix"
           width={160}
           height={28}
-          className="h-6 sm:h-7 w-auto max-w-[160px] object-contain opacity-95"
+          className="zenerix-brand-img h-6 sm:h-7 w-auto max-w-[160px] object-contain opacity-95"
         />
         <span
           ref={tagRef}
-          className="font-sans text-[0.68rem] tracking-[0.25em] uppercase text-[#06D6A0]"
+          className="font-sans text-[0.68rem] tracking-[0.25em] uppercase text-brand"
         >
           {MICROCOPY.loadingScreen}
         </span>
       </div>
-      <div className="w-32 h-[2px] bg-[#E6FBF6]/10 relative overflow-hidden rounded-full loader-line" />
+      <div className="w-32 h-[2px] bg-ink/10 relative overflow-hidden rounded-full loader-line" />
     </div>
   );
 }

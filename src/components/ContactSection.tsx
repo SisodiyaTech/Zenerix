@@ -29,11 +29,11 @@ function CardGlowOverlay({
   const hairlineGradient =
     variant === "whatsapp"
       ? "via-[#25D366]/80"
-      : "via-[#06D6A0]/80";
+      : "via-brand/80";
   const glareGradient =
     variant === "whatsapp"
       ? "bg-[radial-gradient(circle,rgba(37,211,102,0.16)_0%,rgba(37,211,102,0.05)_45%,transparent_72%)]"
-      : "bg-[radial-gradient(circle,rgba(6,214,160,0.18)_0%,rgba(6,214,160,0.06)_45%,transparent_72%)]";
+      : "bg-[radial-gradient(circle,rgba(6,214,160,0.16)_0%,rgba(6,214,160,0.05)_45%,transparent_72%)]";
 
   return (
     <div
@@ -317,45 +317,49 @@ export default function ContactSection() {
 
   return (
     <section
-      className="py-14 sm:py-16 md:py-24 border-t border-[#E6FBF6]/10 relative"
+      className="py-14 sm:py-16 md:py-24 border-t border-ink/10 relative"
       id="contact"
       ref={sectionRef}
     >
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         {/* Radial-Glow Showcase CTA Banner */}
         <div
-          className="text-center py-12 sm:py-20 px-5 sm:px-12 relative overflow-hidden bg-gradient-to-b from-[#0C4137]/35 to-[#070A09]/80 border border-[#06D6A0]/20 rounded-2xl mb-10 sm:mb-16"
+          className="theme-banner-cta text-center py-12 sm:py-20 px-5 sm:px-12 relative overflow-hidden border border-brand/25 rounded-2xl mb-10 sm:mb-16 [box-shadow:var(--card-shadow)]"
           ref={ctaRef}
           style={{ opacity: 0 }}
         >
+          <div
+            className="opacity-0 [.light_&]:opacity-100 pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-brand/50 to-transparent"
+            aria-hidden="true"
+          />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(6,214,160,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/20 text-[0.7rem] uppercase tracking-widest text-[#06D6A0] mb-5">
+          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/10 [.light_&]:bg-[#D1F3DD]/80 border border-brand/25 [.light_&]:border-[#1BC88C]/45 [.light_&]:shadow-[0_2px_10px_rgba(26,26,26,0.06)] text-[0.7rem] uppercase tracking-widest text-brand mb-5">
             <Sparkles size={12} />
             <span>{CTA_SECTION.badge}</span>
           </div>
 
-          <h2 className="relative z-10 font-serif text-[clamp(2.2rem,5.5vw,4.5rem)] font-light tracking-tight leading-[1.08] text-[#E6FBF6] mb-4">
+          <h2 className="relative z-10 font-serif text-[clamp(2.2rem,5.5vw,4.5rem)] font-light tracking-tight leading-[1.08] text-ink mb-4">
             {CTA_SECTION.titleLine1}
             <br />
-            <em className="italic text-[#06D6A0]">{CTA_SECTION.titleAccent}</em>
+            <em className="italic text-brand">{CTA_SECTION.titleAccent}</em>
           </h2>
 
-          <p className="relative z-10 text-sm sm:text-base text-[#8AA49E] max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
+          <p className="relative z-10 text-sm sm:text-base text-ink-muted max-w-2xl mx-auto leading-relaxed mb-8 sm:mb-10">
             {CTA_SECTION.description}
           </p>
 
           <div className="relative z-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-stretch sm:items-center max-w-md sm:max-w-none mx-auto">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-7 py-3.5 rounded transition-all duration-300 hover:-translate-y-0.5 shadow-[0_0_24px_rgba(6,214,160,0.3)]"
+              className="theme-cta-btn inline-flex items-center justify-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-7 py-3.5 rounded transition-all duration-300 hover:-translate-y-0.5 [box-shadow:var(--cta-shadow)]"
             >
               <span>{CTA_SECTION.primaryCta}</span>
             </Link>
 
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="inline-flex items-center justify-center gap-2.5 font-sans text-xs font-medium tracking-wide text-[#E6FBF6] bg-[#141E1B] hover:bg-[#1A2824] hover:text-[#06D6A0] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/30 px-7 py-3.5 rounded transition-all duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2.5 font-sans text-xs font-medium tracking-wide text-ink bg-surface-alt [.light_&]:bg-surface hover:bg-surface-hover hover:text-brand border border-ink/15 hover:border-brand/40 [.light_&]:shadow-[0_2px_10px_rgba(15,15,15,0.08)] px-7 py-3.5 rounded transition-all duration-300 hover:-translate-y-0.5"
             >
               <Mail size={16} />
               <span>{CTA_SECTION.secondaryCta}</span>
@@ -376,7 +380,7 @@ export default function ContactSection() {
               cardRefs.current[0] = el;
             }}
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
-            className="group relative bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#25D366]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(37,211,102,0.18)] will-change-transform"
+            className="theme-card-elevated group relative bg-surface border border-ink/10 hover:border-[#25D366]/45 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 [box-shadow:var(--card-shadow)] hover:shadow-[0_24px_48px_-16px_rgba(37,211,102,0.18)] will-change-transform"
           >
             <CardGlowOverlay
               variant="whatsapp"
@@ -396,7 +400,7 @@ export default function ContactSection() {
                 ref={(el) => {
                   iconRefs.current[0] = el;
                 }}
-                className="w-11 h-11 rounded-lg flex items-center justify-center bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/20 transition-colors duration-300 group-hover:bg-[#25D366]/20 group-hover:border-[#25D366]/45"
+                className="w-11 h-11 rounded-lg flex items-center justify-center bg-[#25D366]/10 text-[#199D4B] dark:text-[#25D366] [.light_&]:text-[#15803D] border border-[#25D366]/25 transition-colors duration-300 group-hover:bg-[#25D366]/20 group-hover:border-[#25D366]/45"
               >
                 <MessageCircle size={22} />
               </span>
@@ -405,29 +409,29 @@ export default function ContactSection() {
                   arrowRefs.current[0] = el;
                 }}
                 size={18}
-                className="text-[#8AA49E] group-hover:text-[#25D366] transition-colors duration-300"
+                className="text-ink-muted group-hover:text-[#16A34A] transition-colors duration-300"
               />
             </div>
             <span
-              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-[#06D6A0] mb-1.5"
+              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-brand mb-1.5"
               style={{ transform: "translateZ(14px)" }}
             >
               Start a Project
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-[#E6FBF6] group-hover:text-white transition-colors duration-300 mb-2"
+              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               WhatsApp Direct
             </h3>
             <p
-              className="relative z-10 text-xs sm:text-sm text-[#8AA49E] leading-relaxed mb-6"
+              className="relative z-10 text-xs sm:text-sm text-ink-muted leading-relaxed mb-6"
               style={{ transform: "translateZ(10px)" }}
             >
               Sometimes, the best ideas start with a simple conversation. Share your goals and what you&apos;re looking for.
             </p>
             <span
-              className="relative z-10 text-sm font-medium text-white pt-4 border-t border-[#E6FBF6]/10 mt-auto"
+              className="relative z-10 text-sm font-medium text-ink-strong pt-4 border-t border-ink/10 mt-auto"
               style={{ transform: "translateZ(12px)" }}
             >
               {SITE_CONFIG.whatsappNumber}
@@ -440,7 +444,7 @@ export default function ContactSection() {
               cardRefs.current[1] = el;
             }}
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
-            className="group relative bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
+            className="theme-card-elevated group relative bg-surface border border-ink/10 hover:border-brand/45 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 [box-shadow:var(--card-shadow)] hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
           >
             <CardGlowOverlay
               hairlineRef={(el) => {
@@ -459,7 +463,7 @@ export default function ContactSection() {
                 ref={(el) => {
                   iconRefs.current[1] = el;
                 }}
-                className="w-11 h-11 rounded-lg flex items-center justify-center bg-[#06D6A0]/10 text-[#06D6A0] border border-[#06D6A0]/20 transition-colors duration-300 group-hover:bg-[#06D6A0]/20 group-hover:border-[#06D6A0]/50"
+                className="w-11 h-11 rounded-lg flex items-center justify-center bg-brand/10 [.light_&]:bg-[#D1F3DD]/80 text-brand border border-brand/20 [.light_&]:border-[#1BC88C]/40 transition-colors duration-300 group-hover:bg-brand/20 group-hover:border-brand/50"
               >
                 <Mail size={22} />
               </span>
@@ -468,29 +472,29 @@ export default function ContactSection() {
                   arrowRefs.current[1] = el;
                 }}
                 size={18}
-                className="text-[#8AA49E] group-hover:text-[#06D6A0] transition-colors duration-300"
+                className="text-ink-muted group-hover:text-brand transition-colors duration-300"
               />
             </div>
             <span
-              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-[#06D6A0] mb-1.5"
+              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-brand mb-1.5"
               style={{ transform: "translateZ(14px)" }}
             >
               Direct Email
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-[#E6FBF6] group-hover:text-white transition-colors duration-300 mb-2"
+              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               Project Inquiry
             </h3>
             <p
-              className="relative z-10 text-xs sm:text-sm text-[#8AA49E] leading-relaxed mb-6"
+              className="relative z-10 text-xs sm:text-sm text-ink-muted leading-relaxed mb-6"
               style={{ transform: "translateZ(10px)" }}
             >
               Tell us a little about your idea, your goals, and what you&apos;re looking for. Good things start with a conversation.
             </p>
             <span
-              className="relative z-10 text-sm font-medium text-white pt-4 border-t border-[#E6FBF6]/10 mt-auto break-all"
+              className="relative z-10 text-sm font-medium text-ink-strong pt-4 border-t border-ink/10 mt-auto break-all"
               style={{ transform: "translateZ(12px)" }}
             >
               {SITE_CONFIG.email}
@@ -502,7 +506,7 @@ export default function ContactSection() {
               cardRefs.current[2] = el;
             }}
             style={{ opacity: 0, transformStyle: "preserve-3d" }}
-            className="group relative sm:col-span-2 lg:col-span-1 bg-[#0E1513] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
+            className="theme-card-elevated group relative sm:col-span-2 lg:col-span-1 bg-surface border border-ink/10 hover:border-brand/45 rounded-xl p-6 sm:p-7 flex flex-col transition-[border-color,box-shadow] duration-300 [box-shadow:var(--card-shadow)] hover:shadow-[0_24px_48px_-16px_rgba(6,214,160,0.2)] will-change-transform"
           >
             <CardGlowOverlay
               hairlineRef={(el) => {
@@ -521,38 +525,38 @@ export default function ContactSection() {
                 ref={(el) => {
                   iconRefs.current[2] = el;
                 }}
-                className="w-11 h-11 rounded-lg flex items-center justify-center bg-white/5 text-[#E6FBF6] border border-white/10 transition-colors duration-300 group-hover:bg-[#06D6A0]/15 group-hover:text-[#06D6A0] group-hover:border-[#06D6A0]/35"
+                className="w-11 h-11 rounded-lg flex items-center justify-center bg-surface-alt text-ink border border-ink/10 transition-colors duration-300 group-hover:bg-brand/15 group-hover:text-brand group-hover:border-brand/35"
               >
                 <Sparkles size={22} />
               </span>
             </div>
             <span
-              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-[#06D6A0] mb-1.5"
+              className="relative z-10 text-[0.65rem] font-medium tracking-widest uppercase text-brand mb-1.5"
               style={{ transform: "translateZ(14px)" }}
             >
               Social Channels
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-[#E6FBF6] group-hover:text-white transition-colors duration-300 mb-2"
+              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               Connect Online
             </h3>
             <p
-              className="relative z-10 text-xs sm:text-sm text-[#8AA49E] leading-relaxed mb-6"
+              className="relative z-10 text-xs sm:text-sm text-ink-muted leading-relaxed mb-6"
               style={{ transform: "translateZ(10px)" }}
             >
               Connect with Zenerix across social platforms or fill out our structured project form.
             </p>
             <div
-              className="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-[#E6FBF6]/10 mt-auto"
+              className="relative z-10 flex flex-wrap gap-2 pt-4 border-t border-ink/10 mt-auto"
               style={{ transform: "translateZ(16px)" }}
             >
               <a
                 href={SITE_CONFIG.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#8AA49E] hover:text-[#06D6A0] bg-[#141E1B] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/30 px-3 py-1.5 rounded transition-all"
+                className="text-xs text-ink-muted hover:text-brand bg-surface-alt border border-ink/10 hover:border-brand/35 px-3 py-1.5 rounded transition-all"
               >
                 Instagram
               </a>
@@ -560,13 +564,13 @@ export default function ContactSection() {
                 href={SITE_CONFIG.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-[#8AA49E] hover:text-[#06D6A0] bg-[#141E1B] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/30 px-3 py-1.5 rounded transition-all"
+                className="text-xs text-ink-muted hover:text-brand bg-surface-alt border border-ink/10 hover:border-brand/35 px-3 py-1.5 rounded transition-all"
               >
                 LinkedIn
               </a>
               <Link
                 href="/contact"
-                className="text-xs text-[#070A09] font-semibold bg-[#06D6A0] hover:bg-[#09D5A0] px-3 py-1.5 rounded transition-all"
+                className="theme-cta-btn text-xs text-brand-ink font-semibold bg-brand hover:bg-brand-hover px-3 py-1.5 rounded transition-all"
               >
                 Contact Form
               </Link>

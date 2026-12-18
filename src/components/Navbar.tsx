@@ -4,7 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
-import { useLenisScroll } from "@/components/ClientShell";
+import { Moon, Sun } from "lucide-react";
+import { useLenisScroll, useTheme } from "@/components/ClientShell";
 
 const NAV_LINKS = [
   { label: "Home", to: "/", isRoute: true },
@@ -18,11 +19,17 @@ export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const lastScrollY = useRef(0);
   const hidden = useRef(false);
   const pathname = usePathname();
   const router = useRouter();
   const { scrollTo } = useLenisScroll();
+  const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -98,6 +105,9 @@ export default function Navbar() {
     }
   };
 
+  const isLight = mounted && theme === "light";
+  const toggleLabel = isLight ? "Switch to dark theme" : "Switch to light theme";
+
   return (
     <>
       <nav
@@ -106,7 +116,7 @@ export default function Navbar() {
         aria-label="Primary Navigation"
         className={`fixed top-0 inset-x-0 z-50 flex items-center justify-between px-5 sm:px-8 lg:px-16 transition-all duration-400 ${
           scrolled || pathname !== "/"
-            ? "bg-[#070A09]/90 backdrop-blur-xl border-b border-[#E6FBF6]/10 py-3.5 shadow-2xl"
+            ? "bg-canvas/90 backdrop-blur-xl border-b border-ink/10 py-3.5 [box-shadow:var(--nav-scrolled-shadow)]"
             : "bg-transparent py-4 sm:py-5 border-b border-transparent"
         }`}
       >
@@ -116,14 +126,14 @@ export default function Navbar() {
             alt="Zenerix Mark"
             width={34}
             height={34}
-            className="h-8 max-h-8 w-auto max-w-[34px] object-contain drop-shadow-[0_0_10px_rgba(6,214,160,0.35)] group-hover:scale-105 group-hover:drop-shadow-[0_0_16px_rgba(6,214,160,0.6)] transition-all"
+            className="zenerix-brand-img h-8 max-h-8 w-auto max-w-[34px] object-contain drop-shadow-[0_0_10px_rgba(6,214,160,0.35)] group-hover:scale-105 group-hover:drop-shadow-[0_0_16px_rgba(6,214,160,0.6)] transition-all"
           />
           <img
             src="/brand/logo-wordmark.png"
             alt="Zenerix"
             width={110}
             height={18}
-            className="h-[18px] max-h-[18px] w-auto max-w-[110px] object-contain opacity-95"
+            className="zenerix-brand-img h-[18px] max-h-[18px] w-auto max-w-[110px] object-contain opacity-95"
           />
         </Link>
 
@@ -141,13 +151,13 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, link)}
                   className={`group relative font-sans text-xs uppercase tracking-widest transition-colors py-1 ${
                     isActive
-                      ? "text-[#06D6A0] font-medium"
-                      : "text-[#8AA49E] hover:text-[#E6FBF6]"
+                      ? "text-brand font-medium"
+                      : "text-ink-muted hover:text-ink"
                   }`}
                 >
                   {link.label}
                   <span
-                    className={`absolute bottom-0 left-0 h-px bg-[#06D6A0] shadow-[0_0_8px_#06D6A0] transition-all duration-300 ${
+                    className={`absolute bottom-0 left-0 h-px bg-brand shadow-[0_0_8px_var(--accent)] transition-all duration-300 ${
                       isActive ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   />
@@ -157,43 +167,75 @@ export default function Navbar() {
           })}
         </ul>
 
-        <Link
-          href="/contact"
-          className="hidden lg:inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-6 py-2.5 rounded transition-all shadow-[0_0_15px_rgba(6,214,160,0.25)] hover:shadow-[0_0_25px_rgba(6,214,160,0.5)] hover:-translate-y-0.5 whitespace-nowrap"
-        >
-          Let&apos;s Talk
-        </Link>
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            className="w-10 h-10 rounded-full border border-ink/15 bg-surface/85 [.light_&]:bg-surface [.light_&]:shadow-[0_2px_10px_rgba(15,15,15,0.08)] hover:border-brand/50 hover:bg-surface-alt text-ink-muted hover:text-brand flex items-center justify-center transition-all cursor-pointer"
+          >
+            {isLight ? (
+              <Moon size={16} strokeWidth={1.8} />
+            ) : (
+              <Sun size={16} strokeWidth={1.8} />
+            )}
+          </button>
 
-        {/* Mobile / Tablet Toggle */}
-        <button
-          type="button"
-          className="flex lg:hidden flex-col gap-1.5 p-2 cursor-pointer"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-        >
-          <span
-            className={`block w-6 h-[2px] bg-[#E6FBF6] transition-transform duration-300 origin-center ${
-              menuOpen ? "translate-y-2 rotate-45 !bg-[#06D6A0]" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-[2px] bg-[#E6FBF6] transition-opacity duration-300 ${
-              menuOpen ? "opacity-0" : ""
-            }`}
-          />
-          <span
-            className={`block w-6 h-[2px] bg-[#E6FBF6] transition-transform duration-300 origin-center ${
-              menuOpen ? "-translate-y-2 -rotate-45 !bg-[#06D6A0]" : ""
-            }`}
-          />
-        </button>
+          <Link
+            href="/contact"
+            className="theme-cta-btn inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-6 py-2.5 rounded transition-all [box-shadow:var(--cta-shadow)] hover:[box-shadow:var(--cta-hover-shadow)] hover:-translate-y-0.5 whitespace-nowrap"
+          >
+            Let&apos;s Talk
+          </Link>
+        </div>
+
+        {/* Mobile / Tablet Controls */}
+        <div className="flex lg:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            className="w-9 h-9 rounded-full border border-ink/15 bg-surface/85 [.light_&]:bg-surface [.light_&]:shadow-[0_2px_8px_rgba(15,15,15,0.08)] hover:border-brand/50 text-ink-muted hover:text-brand flex items-center justify-center transition-all cursor-pointer"
+          >
+            {isLight ? (
+              <Moon size={16} strokeWidth={1.8} />
+            ) : (
+              <Sun size={16} strokeWidth={1.8} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="flex flex-col gap-1.5 p-2 cursor-pointer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
+            <span
+              className={`block w-6 h-[2px] bg-ink transition-transform duration-300 origin-center ${
+                menuOpen ? "translate-y-2 rotate-45 !bg-brand" : ""
+              }`}
+            />
+            <span
+              className={`block w-6 h-[2px] bg-ink transition-opacity duration-300 ${
+                menuOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`block w-6 h-[2px] bg-ink transition-transform duration-300 origin-center ${
+                menuOpen ? "-translate-y-2 -rotate-45 !bg-brand" : ""
+              }`}
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile / Tablet Menu Drawer */}
       <div
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-40 bg-[#070A09]/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-6 px-6 py-20 overflow-y-auto transition-all duration-400 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-canvas/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-6 px-6 py-20 overflow-y-auto transition-all duration-400 lg:hidden ${
           menuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
@@ -204,22 +246,32 @@ export default function Navbar() {
           alt="Zenerix"
           width={56}
           height={56}
-          className="w-14 h-auto max-w-[56px] object-contain drop-shadow-[0_0_20px_rgba(6,214,160,0.4)] mb-4"
+          className="zenerix-brand-img w-14 h-auto max-w-[56px] object-contain drop-shadow-[0_0_20px_rgba(6,214,160,0.4)] mb-4"
         />
         {NAV_LINKS.map((link) => (
           <Link
             key={link.label}
             href={link.to}
             onClick={(e) => handleNavClick(e, link)}
-            className="font-serif text-3xl font-light tracking-wide text-[#E6FBF6] hover:text-[#06D6A0] transition-colors"
+            className="font-serif text-3xl font-light tracking-wide text-ink hover:text-brand transition-colors"
           >
             {link.label}
           </Link>
         ))}
+
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="mt-2 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-ink/15 bg-surface text-xs uppercase tracking-widest text-ink-muted hover:text-brand hover:border-brand/45 transition-colors cursor-pointer"
+        >
+          {isLight ? <Moon size={14} /> : <Sun size={14} />}
+          <span>{isLight ? "Switch to Dark Theme" : "Switch to Light Theme"}</span>
+        </button>
+
         <Link
           href="/contact"
           onClick={() => setMenuOpen(false)}
-          className="mt-4 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] px-8 py-3.5 rounded shadow-[0_0_20px_rgba(6,214,160,0.3)]"
+          className="theme-cta-btn mt-2 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-8 py-3.5 rounded [box-shadow:var(--cta-shadow)]"
         >
           Let&apos;s Talk
         </Link>

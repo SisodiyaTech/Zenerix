@@ -112,13 +112,12 @@ export default function Hero() {
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "radial-gradient(ellipse at 40% 70%, #0C4137 0%, #070A09 65%)",
+            background: "var(--hero-glow)",
           }}
         />
 
         <div
-          className="absolute -right-[12%] sm:-right-[5%] top-[8%] sm:top-[10%] w-[85vw] sm:w-[65vw] lg:w-[55vw] max-w-[800px] h-[55vh] sm:h-[75vh] lg:h-[80vh] bg-cover bg-center opacity-15 filter blur-[1px] mix-blend-lighten pointer-events-none"
+          className="theme-hero-poster absolute -right-[12%] sm:-right-[5%] top-[8%] sm:top-[10%] w-[85vw] sm:w-[65vw] lg:w-[55vw] max-w-[800px] h-[55vh] sm:h-[75vh] lg:h-[80vh] bg-cover bg-center filter blur-[1px] pointer-events-none"
           style={{
             backgroundImage: "url('/brand/hero-poster.webp')",
             maskImage:
@@ -129,7 +128,8 @@ export default function Hero() {
         />
 
         <HeroParticles />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070A09] via-[#070A09]/75 to-transparent" />
+        <div className="theme-hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/75 to-transparent" />
       </div>
 
       {/* Responsive Two-Column Hero Content */}
@@ -137,17 +137,17 @@ export default function Hero() {
         {/* Left Column — Copy & CTAs */}
         <div className="md:col-span-7 min-w-0">
           <div
-            className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-widest text-[#06D6A0] mb-4 sm:mb-6 overflow-hidden flex items-center gap-2.5"
+            className="font-sans text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-widest text-brand mb-4 sm:mb-6 overflow-hidden flex items-center gap-2.5"
             ref={eyebrowRef}
             style={{ opacity: 0, transform: "translateY(15px)" }}
           >
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-[#0C4137]/40 border border-[#06D6A0]/30 rounded-full backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#06D6A0] shadow-[0_0_8px_#06D6A0] animate-pulse shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-brand/10 border border-brand/25 [.light_&]:bg-[#D1F3DD]/75 [.light_&]:border-[#1BC88C]/45 [.light_&]:shadow-[0_2px_12px_rgba(26,26,26,0.06)] rounded-full backdrop-blur-md">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand [.light_&]:bg-[#1BC88C] shadow-[0_0_8px_var(--accent)] animate-pulse shrink-0" />
               <span>{HERO_DATA.eyebrow}</span>
             </div>
           </div>
 
-          <h1 className="font-serif text-[clamp(2.15rem,5.1vw,5.25rem)] font-light leading-[0.98] tracking-tight text-[#E6FBF6] mb-4 sm:mb-6">
+          <h1 className="font-serif text-[clamp(2.15rem,5.1vw,5.25rem)] font-light leading-[0.98] tracking-tight text-ink mb-4 sm:mb-6">
             <span className="block overflow-hidden pb-1">
               <span
                 ref={line1Ref}
@@ -162,14 +162,14 @@ export default function Hero() {
                 className="block transform translate-y-[110%]"
               >
                 {HERO_DATA.line2Prefix}{" "}
-                <em className="italic text-[#06D6A0] drop-shadow-[0_0_40px_rgba(6,214,160,0.35)]">
+                <em className="italic text-brand drop-shadow-[0_0_32px_rgba(6,214,160,0.22)]">
                   {HERO_DATA.line2Accent}
                 </em>
               </span>
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-[17px] text-[#8AA49E] font-light max-w-xl xl:max-w-2xl leading-relaxed overflow-hidden mb-7 sm:mb-9">
+          <p className="text-sm sm:text-base lg:text-[17px] text-ink-muted font-light max-w-xl xl:max-w-2xl leading-relaxed overflow-hidden mb-7 sm:mb-9">
             <span
               ref={subRef}
               className="block whitespace-pre-line transform translate-y-[110%]"
@@ -186,13 +186,13 @@ export default function Hero() {
             <Link
               href="/contact"
               data-cursor="play"
-              className="inline-flex items-center justify-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-6 sm:px-7 py-3.5 sm:py-4 rounded transition-all shadow-[0_0_20px_rgba(6,214,160,0.3)] hover:shadow-[0_0_35px_rgba(6,214,160,0.6)] hover:-translate-y-0.5 cursor-pointer"
+              className="theme-cta-btn inline-flex items-center justify-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-6 sm:px-7 py-3.5 sm:py-4 rounded transition-all [box-shadow:var(--cta-shadow)] hover:[box-shadow:var(--cta-hover-shadow)] hover:-translate-y-0.5 cursor-pointer"
             >
               <span>{HERO_DATA.primaryCta}</span>
             </Link>
             <a
               href="#services"
-              className="inline-flex items-center justify-center gap-2 font-sans text-xs font-medium uppercase tracking-wider text-[#E6FBF6] bg-[#141E1B] hover:bg-[#1A2824] border border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 px-6 sm:px-7 py-3.5 sm:py-4 rounded transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 font-sans text-xs font-medium uppercase tracking-wider text-ink bg-surface-alt [.light_&]:bg-surface hover:bg-surface-hover border border-ink/15 [.light_&]:border-[#5A6862]/30 hover:border-brand/55 [.light_&]:shadow-[0_2px_10px_rgba(26,26,26,0.06)] px-6 sm:px-7 py-3.5 sm:py-4 rounded transition-all hover:-translate-y-0.5 cursor-pointer"
             >
               {HERO_DATA.secondaryCta}
             </a>
@@ -205,9 +205,14 @@ export default function Hero() {
           style={{ opacity: 0, transform: "scale(0.94)" }}
           className="md:col-span-5 flex items-center justify-center w-full"
         >
-          <div className="relative w-full max-w-[320px] sm:max-w-[390px] md:max-w-none h-[220px] sm:h-[280px] md:h-[340px] lg:h-[430px] xl:h-[500px] 2xl:h-[540px] max-h-[60svh]">
+          <div className="theme-hero-stage relative overflow-hidden w-full max-w-[320px] sm:max-w-[390px] md:max-w-none h-[220px] sm:h-[280px] md:h-[340px] lg:h-[430px] xl:h-[500px] 2xl:h-[540px] max-h-[60svh] [.light_&]:p-5 sm:[.light_&]:p-7">
             <div
-              className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(6,214,160,0.16),transparent_68%)] blur-xl pointer-events-none"
+              className="opacity-0 [.light_&]:opacity-100 pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#1BC88C]/65 to-transparent"
+              aria-hidden="true"
+            />
+            <div
+              style={{ background: "var(--hero-logo-aura)" }}
+              className="absolute inset-0 rounded-full blur-xl pointer-events-none"
               aria-hidden="true"
             />
             <Zenerix3DLogo pointerRef={pointerRef} />
@@ -221,10 +226,10 @@ export default function Hero() {
         ref={scrollRef}
         style={{ opacity: 0 }}
       >
-        <span className="text-[0.65rem] uppercase tracking-widest text-[#8AA49E] [writing-mode:vertical-rl]">
+        <span className="text-[0.65rem] font-medium uppercase tracking-widest text-ink-muted [writing-mode:vertical-rl]">
           Scroll
         </span>
-        <div className="w-px h-10 bg-gradient-to-b from-[#06D6A0] to-transparent" />
+        <div className="w-[1.5px] h-10 bg-gradient-to-b from-brand to-transparent" />
       </div>
     </section>
   );
@@ -271,6 +276,8 @@ function HeroParticles() {
         return;
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isLight = document.documentElement.dataset.theme === "light";
+      const particleRgb = isLight ? "27, 200, 140" : "6, 214, 160";
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
@@ -279,7 +286,7 @@ function HeroParticles() {
         if (p.x > canvas.width + 10) p.x = -10;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(6, 214, 160, ${p.a})`;
+        ctx.fillStyle = `rgba(${particleRgb}, ${isLight ? p.a * 0.75 : p.a})`;
         ctx.fill();
       }
       animId = requestAnimationFrame(render);

@@ -133,7 +133,7 @@ export default function AboutSection() {
 
   return (
     <section
-      className="py-14 sm:py-16 md:py-24 border-t border-[#E6FBF6]/10 relative overflow-x-clip"
+      className="py-14 sm:py-16 md:py-24 border-t border-ink/10 relative overflow-x-clip"
       id="about"
       ref={sectionRef}
     >
@@ -141,31 +141,31 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column — Content */}
           <div ref={leftRef} style={{ opacity: 0 }} className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/20 text-[0.68rem] uppercase tracking-widest text-[#06D6A0] mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.68rem] uppercase tracking-widest text-brand mb-4">
               <Sparkles size={11} />
               <span>{ABOUT_DATA.badge}</span>
             </div>
 
-            <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-[#E6FBF6] mb-6">
+            <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-ink mb-6">
               {ABOUT_DATA.titlePrefix}
               <br />
-              <em className="italic text-[#06D6A0]">
+              <em className="italic text-brand">
                 {ABOUT_DATA.titleAccent}
               </em>
             </h2>
 
-            <p className="text-base sm:text-lg text-[#E6FBF6]/90 font-normal leading-relaxed mb-5">
+            <p className="text-base sm:text-lg text-ink/90 font-normal leading-relaxed mb-5">
               {ABOUT_DATA.lead}
             </p>
 
-            <div className="space-y-4 text-sm sm:text-base text-[#8AA49E] leading-relaxed mb-8">
+            <div className="space-y-4 text-sm sm:text-base text-ink-muted leading-relaxed mb-8">
               {ABOUT_DATA.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <div className="p-5 border-l-2 border-[#06D6A0] bg-[#0E1513] rounded-r-lg">
-              <p className="font-serif text-lg sm:text-xl italic text-[#E6FBF6]">
+            <div className="p-5 bg-surface [.light_&]:bg-[#D1F3DD]/40 border border-ink/12 border-l-[3px] border-l-brand [.light_&]:border-l-[#1BC88C] rounded-r-lg [box-shadow:var(--card-shadow)]">
+              <p className="font-serif text-lg sm:text-xl italic text-ink">
                 {ABOUT_DATA.signature}
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function AboutSection() {
           >
             <div
               ref={cardRef}
-              className="relative rounded-2xl overflow-hidden border border-[#06D6A0]/20 shadow-[0_20px_50px_rgba(6,214,160,0.15)] w-full max-w-md lg:max-w-lg group will-change-transform"
+              className="relative rounded-2xl overflow-hidden border border-brand/25 [box-shadow:var(--card-shadow)] w-full max-w-md lg:max-w-lg group will-change-transform"
             >
               <picture>
                 <source srcSet="/brand/hero-poster.webp" type="image/webp" />
@@ -193,12 +193,12 @@ export default function AboutSection() {
                   height={1402}
                 />
               </picture>
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 bg-gradient-to-t from-[#070A09] via-[#070A09]/80 to-transparent flex justify-between items-end gap-3">
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 bg-gradient-to-t from-[#070A09] via-[#070A09]/80 [.light_&]:from-[#1A1A1A] [.light_&]:via-[#1A1A1A]/85 to-transparent flex justify-between items-end gap-3">
                 <div className="min-w-0">
                   <div className="font-serif text-lg sm:text-xl font-normal text-white">
                     ZENERIX
                   </div>
-                  <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-widest text-[#06D6A0]">
+                  <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-widest text-[#06D6A0] [.light_&]:text-[#1BC88C]">
                     Ideas Into Impact.
                   </div>
                 </div>

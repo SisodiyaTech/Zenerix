@@ -20,6 +20,48 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 gsap.registerPlugin(ScrollTrigger);
 
+export type ThemeMode = "dark" | "light";
+
+interface ThemeContextValue {
+  theme: ThemeMode;
+  toggleTheme: () => void;
+  setTheme: (next: ThemeMode) => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: "dark",
+  toggleTheme: () => {},
+  setTheme: () => {},
+});
+
+export function useTheme() {
+  return useContext(ThemeContext);
+}
+
+const THEME_STORAGE_KEY = "zenerix-theme";
+
+function applyThemeToDocument(next: ThemeMode) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.classList.remove("dark", "light");
+  root.classList.add(next);
+  root.dataset.theme = next;
+  root.style.colorScheme = next;
+
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]'
+  );
+  if (meta) {
+    meta.content = next === "light" ? "#FFFFFF" : "#070A09";
+  }
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage quota / restricted context errors.
+  }
+}
+
 interface LenisContextValue {
   scrollTo: (
     target: string | number | HTMLElement,
@@ -37,7 +79,27 @@ export function useLenisScroll() {
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const [loaded, setLoaded] = useState(false);
+  const [theme, setThemeState] = useState<ThemeMode>("dark");
   const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const initial =
+      document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    setThemeState(initial);
+  }, []);
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+    applyThemeToDocument(next);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: ThemeMode = prev === "dark" ? "light" : "dark";
+      applyThemeToDocument(next);
+      return next;
+    });
+  }, []);
 
   const handleLoaderComplete = useCallback(() => {
     setLoaded(true);
@@ -131,15 +193,17 @@ export default function ClientShell({ children }: { children: React.ReactNode })
   );
 
   return (
-    <LenisContext.Provider value={{ scrollTo }}>
-      <PageLoader onComplete={handleLoaderComplete} />
-      <CustomCursor />
-      <WhatsAppFloat />
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
-      </div>
-    </LenisContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+      <LenisContext.Provider value={{ scrollTo }}>
+        <PageLoader onComplete={handleLoaderComplete} />
+        <CustomCursor />
+        <WhatsAppFloat />
+        <div className="min-h-screen flex flex-col">
+          <Navbar />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </div>
+      </LenisContext.Provider>
+    </ThemeContext.Provider>
   );
 }

@@ -64,13 +64,13 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#0E1513] border border-[#E6FBF6]/10 rounded-xl p-6 sm:p-8 space-y-5"
+      className="bg-surface border border-ink/10 rounded-xl p-6 sm:p-8 space-y-5 [box-shadow:var(--card-shadow)]"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label
             htmlFor="z2-fullname"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             Full Name *
           </label>
@@ -83,14 +83,14 @@ export default function ContactForm() {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
+            className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-brand/60"
           />
         </div>
 
         <div>
           <label
             htmlFor="z2-email"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             Email Address *
           </label>
@@ -103,7 +103,7 @@ export default function ContactForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
+            className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-brand/60"
           />
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="z2-phone"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             Phone Number *
           </label>
@@ -125,14 +125,14 @@ export default function ContactForm() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98765 43210"
-            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
+            className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-brand/60"
           />
         </div>
 
         <div>
           <label
             htmlFor="z2-company"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             Company / Brand Name (Optional)
           </label>
@@ -144,7 +144,7 @@ export default function ContactForm() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Your brand or company"
-            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60"
+            className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-brand/60"
           />
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="z2-service"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             What Service Are You Looking For? *
           </label>
@@ -162,21 +162,23 @@ export default function ContactForm() {
             name="service"
             value={service}
             onChange={(e) => setService(e.target.value)}
-            className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] focus:outline-none focus:border-[#06D6A0]/60"
+            className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink focus:outline-none focus:border-brand/60"
           >
             {SERVICES.map((svc) => (
-              <option key={svc.slug} value={svc.title}>
+              <option key={svc.slug} value={svc.title} className="bg-field text-ink">
                 {svc.title}
               </option>
             ))}
-            <option value="Multiple Services">Multiple Services</option>
+            <option value="Multiple Services" className="bg-field text-ink">
+              Multiple Services
+            </option>
           </select>
         </div>
 
         <div>
           <label
             htmlFor="z2-budget"
-            className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+            className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
           >
             Estimated Budget *
           </label>
@@ -186,18 +188,18 @@ export default function ContactForm() {
             required
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className={`w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm focus:outline-none focus:border-[#06D6A0]/60 ${
-              budget ? "text-[#E6FBF6]" : "text-[#4D645E]"
+            className={`w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm focus:outline-none focus:border-brand/60 ${
+              budget ? "text-ink" : "text-ink-subtle"
             }`}
           >
-            <option value="" disabled className="bg-[#070A09] text-[#4D645E]">
+            <option value="" disabled className="bg-field text-ink-subtle">
               Select a budget range
             </option>
             {BUDGET_OPTIONS.map((option) => (
               <option
                 key={option}
                 value={option}
-                className="bg-[#070A09] text-[#E6FBF6]"
+                className="bg-field text-ink"
               >
                 {option}
               </option>
@@ -209,31 +211,32 @@ export default function ContactForm() {
       <div>
         <label
           htmlFor="z2-details"
-          className="block text-xs uppercase tracking-widest text-[#8AA49E] mb-2"
+          className="block text-xs uppercase tracking-widest text-ink-muted mb-2"
         >
           Tell Us About Your Project *
         </label>
         <textarea
           id="z2-details"
+          name="details"
           rows={5}
           required
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder="Tell us about your idea, your goals, and what you're looking for..."
-          className="w-full rounded-lg bg-[#070A09] border border-[#E6FBF6]/10 px-4 py-3 text-sm text-[#E6FBF6] placeholder:text-[#4D645E] focus:outline-none focus:border-[#06D6A0]/60 resize-y"
+          className="w-full rounded-lg bg-field border border-ink/12 px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-brand/60 resize-y"
         />
       </div>
 
       {status === "success" && (
-        <div className="rounded-lg border border-[#06D6A0]/40 bg-[#06D6A0]/10 px-4 py-3 text-sm text-[#E6FBF6] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#06D6A0] shrink-0" />
+        <div className="rounded-lg border border-brand/40 bg-brand/10 px-4 py-3 text-sm text-ink flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
           <span>{MICROCOPY.formSuccess}</span>
         </div>
       )}
 
       {status === "error" && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm [color:var(--error-text)] flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
           <span>{errorMessage || MICROCOPY.formError}</span>
         </div>
       )}
@@ -241,7 +244,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-7 py-3.5 rounded transition-all shadow-[0_0_20px_rgba(6,214,160,0.25)] disabled:opacity-50"
+        className="theme-cta-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-7 py-3.5 rounded transition-all [box-shadow:var(--cta-shadow)] disabled:opacity-50"
       >
         <Send className="w-3.5 h-3.5" />
         <span>

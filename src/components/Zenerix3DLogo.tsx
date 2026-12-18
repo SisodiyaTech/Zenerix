@@ -238,7 +238,7 @@ export default function Zenerix3DLogo({ pointerRef }: Zenerix3DLogoProps) {
   }, [pointerRef]);
 
   return (
-    <div className="relative w-full h-full">
+    <div className="zenerix-3d-wrap relative w-full h-full">
       {/* Transparent RGBA fallback while WebGL initializes or if WebGL is unavailable */}
       <img
         src="/brand/logo-full.png"

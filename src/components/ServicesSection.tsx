@@ -218,7 +218,7 @@ export default function ServicesSection() {
 
   return (
     <section
-      className="border-t border-[#E6FBF6]/10 relative"
+      className="border-t border-ink/10 relative"
       id="services"
       ref={sectionRef}
     >
@@ -243,20 +243,20 @@ export default function ServicesSection() {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/20 text-[0.65rem] uppercase tracking-widest text-[#06D6A0] mb-2.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.65rem] uppercase tracking-widest text-brand mb-2.5">
                 <Sparkles size={11} />
                 <span>{SERVICES_HEADER.badge}</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-light leading-[1.06] tracking-tight text-[#E6FBF6]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-light leading-[1.06] tracking-tight text-ink">
                 {SERVICES_HEADER.titlePrefix}{" "}
-                <em className="italic text-[#06D6A0]">
+                <em className="italic text-brand">
                   {SERVICES_HEADER.titleAccent}
                 </em>
               </h2>
             </div>
 
             <div className="flex flex-col items-start lg:items-end gap-3 max-w-md">
-              <p className="text-xs sm:text-sm text-[#8AA49E] leading-relaxed lg:text-right">
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed lg:text-right">
                 {SERVICES_HEADER.description}
               </p>
 
@@ -279,8 +279,8 @@ export default function ServicesSection() {
                         onClick={() => scrollToCard(idx)}
                         className={`px-2.5 py-1 rounded-full font-mono text-[11px] tracking-wider border transition-all duration-300 cursor-pointer ${
                           isActive
-                            ? "bg-[#06D6A0] text-[#070A09] border-[#06D6A0] font-semibold"
-                            : "bg-[#0E1513] text-[#8AA49E] border-[#E6FBF6]/10 hover:border-[#06D6A0]/40 hover:text-[#E6FBF6]"
+                            ? "bg-brand text-brand-ink border-brand [.light_&]:bg-[#1BC88C] [.light_&]:text-[#1A1A1A] [.light_&]:border-[#1BC88C] font-semibold"
+                            : "bg-surface text-ink-muted border-ink/10 hover:border-brand/40 hover:text-ink"
                         }`}
                       >
                         {srv.number}
@@ -290,13 +290,13 @@ export default function ServicesSection() {
                 </div>
 
                 <div className="hidden md:flex items-center gap-2.5">
-                  <div className="w-24 h-[2px] bg-[#E6FBF6]/10 rounded-full overflow-hidden">
+                  <div className="w-24 h-[2px] bg-ink/10 rounded-full overflow-hidden">
                     <div
                       ref={progressFillRef}
-                      className="h-full w-full bg-[#06D6A0] origin-left scale-x-[0.05]"
+                      className="h-full w-full bg-brand origin-left scale-x-[0.05]"
                     />
                   </div>
-                  <span className="font-mono text-[11px] text-[#06D6A0] tracking-wider">
+                  <span className="font-mono text-[11px] text-brand tracking-wider">
                     0{activeIndex + 1} / 0{SERVICES.length}
                   </span>
                 </div>
@@ -320,23 +320,23 @@ export default function ServicesSection() {
                 <article
                   key={service.id}
                   data-cursor="play"
-                  className="service-card-item snap-start group relative w-[84vw] sm:w-[390px] md:w-[430px] lg:w-[470px] xl:w-[500px] shrink-0 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/90 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-[#06D6A0]/50 hover:bg-[#141E1B]/95 shadow-[0_16px_40px_rgba(4,6,5,0.5)]"
+                  className="service-card-item theme-card-elevated snap-start group relative w-[84vw] sm:w-[390px] md:w-[430px] lg:w-[470px] xl:w-[500px] shrink-0 rounded-2xl border border-ink/12 bg-surface/95 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-brand/50 hover:bg-surface-alt/95 [.light_&]:hover:bg-surface [box-shadow:var(--card-shadow)]"
                 >
                   {/* Top accent hairline */}
                   <div
-                    className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#06D6A0]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-brand/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     aria-hidden="true"
                   />
 
                   {/* Subtle corner radial hover highlight */}
                   <div
-                    className="pointer-events-none absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#06D6A0]/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    className="pointer-events-none absolute -top-24 -right-24 w-48 h-48 rounded-full bg-brand/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     aria-hidden="true"
                   />
 
                   {/* Parallax watermark numeral */}
                   <span
-                    className="service-card-watermark pointer-events-none select-none absolute -top-3 right-5 font-serif text-[5.5rem] lg:text-[6.5rem] font-light leading-none text-[#06D6A0]/[0.06] group-hover:text-[#06D6A0]/[0.12] transition-colors duration-500"
+                    className="service-card-watermark pointer-events-none select-none absolute -top-3 right-5 font-serif text-[5.5rem] lg:text-[6.5rem] font-light leading-none text-brand/[0.08] [.light_&]:text-brand/[0.14] group-hover:text-brand/[0.18] transition-colors duration-500"
                     aria-hidden="true"
                   >
                     {service.number}
@@ -345,19 +345,19 @@ export default function ServicesSection() {
                   {/* Card Header */}
                   <div className="relative z-10">
                     <div className="mb-4">
-                      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[#E6FBF6]/10 bg-[#070A09]/70">
-                        <Icon size={13} className="text-[#06D6A0]" />
-                        <span className="font-mono text-[11px] tracking-[0.18em] text-[#06D6A0]">
+                      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-ink/10 bg-canvas/70 [.light_&]:bg-[#D1F3DD]/75 [.light_&]:border-[#1BC88C]/35">
+                        <Icon size={13} className="text-brand" />
+                        <span className="font-mono text-[11px] tracking-[0.18em] text-brand">
                           {service.number}
                         </span>
                       </div>
                     </div>
 
-                    <h3 className="font-serif text-2xl sm:text-[1.85rem] lg:text-[2rem] font-light leading-[1.12] text-[#E6FBF6] group-hover:text-[#06D6A0] transition-colors duration-300 mb-2">
+                    <h3 className="font-serif text-2xl sm:text-[1.85rem] lg:text-[2rem] font-light leading-[1.12] text-ink group-hover:text-brand transition-colors duration-300 mb-2">
                       {service.title}
                     </h3>
 
-                    <p className="text-xs sm:text-[13.5px] text-[#8AA49E] leading-relaxed mb-4">
+                    <p className="text-xs sm:text-[13.5px] text-ink-muted leading-relaxed mb-4">
                       {service.description}
                     </p>
                   </div>
@@ -368,17 +368,17 @@ export default function ServicesSection() {
                       {service.items.map((item) => (
                         <span
                           key={item}
-                          className="text-[11px] sm:text-xs text-[#E6FBF6]/90 bg-[#141E1B] border border-[#E6FBF6]/10 group-hover:border-[#06D6A0]/25 px-2.5 py-1 rounded-md transition-colors"
+                          className="text-[11px] sm:text-xs text-ink/90 bg-surface-alt border border-ink/10 group-hover:border-brand/25 px-2.5 py-1 rounded-md transition-colors"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
 
-                    <div className="pt-3.5 border-t border-[#E6FBF6]/10 flex items-center justify-between gap-2">
+                    <div className="pt-3.5 border-t border-ink/10 flex items-center justify-between gap-2">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-[#06D6A0] hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold text-brand hover:text-ink-strong transition-colors"
                       >
                         <span>Explore {service.title}</span>
                         <ArrowRight
@@ -386,7 +386,7 @@ export default function ServicesSection() {
                           className="transition-transform duration-300 group-hover:translate-x-1"
                         />
                       </Link>
-                      <span className="font-mono text-[10px] text-[#4D645E] shrink-0">
+                      <span className="font-mono text-[10px] text-ink-subtle shrink-0">
                         {service.items.length} capabilities
                       </span>
                     </div>
@@ -396,33 +396,33 @@ export default function ServicesSection() {
             })}
 
             {/* Closing CTA Card at End of Horizontal Scroll */}
-            <article className="snap-start relative w-[84vw] sm:w-[370px] md:w-[390px] lg:w-[420px] shrink-0 rounded-2xl border border-[#06D6A0]/35 bg-gradient-to-br from-[#0C4137]/45 via-[#0E1513] to-[#070A09] p-5 sm:p-6 lg:p-7 flex flex-col justify-between overflow-hidden">
+            <article className="theme-card-cta theme-card-elevated snap-start relative w-[84vw] sm:w-[370px] md:w-[390px] lg:w-[420px] shrink-0 rounded-2xl border border-brand/35 p-5 sm:p-6 lg:p-7 flex flex-col justify-between overflow-hidden [box-shadow:var(--card-shadow)]">
               <div>
-                <div className="text-[10px] uppercase tracking-[0.2em] text-[#06D6A0] mb-3">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
                   {CTA_SECTION.badge}
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-light leading-[1.1] text-[#E6FBF6] mb-3">
+                <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-light leading-[1.1] text-ink mb-3">
                   {CTA_SECTION.titleLine1}{" "}
-                  <em className="italic text-[#06D6A0]">
+                  <em className="italic text-brand">
                     {CTA_SECTION.titleAccent}
                   </em>
                 </h3>
-                <p className="text-xs sm:text-sm text-[#8AA49E] leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   {CTA_SECTION.description}
                 </p>
               </div>
 
-              <div className="pt-5 border-t border-[#E6FBF6]/10 flex flex-col gap-2.5 mt-4">
+              <div className="pt-5 border-t border-ink/10 flex flex-col gap-2.5 mt-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-[#070A09] bg-[#06D6A0] hover:bg-[#09D5A0] px-5 py-3 rounded-full transition-all shadow-[0_0_24px_rgba(6,214,160,0.25)]"
+                  className="theme-cta-btn inline-flex items-center justify-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-brand-ink bg-brand hover:bg-brand-hover px-5 py-3 rounded-full transition-all [box-shadow:var(--cta-shadow)]"
                 >
                   <span>{CTA_SECTION.primaryCta}</span>
                   <ArrowRight size={14} />
                 </Link>
                 <Link
                   href="/services/technology-solutions"
-                  className="inline-flex items-center justify-center gap-2 font-sans text-xs uppercase tracking-wider text-[#E6FBF6] border border-[#E6FBF6]/20 hover:border-[#06D6A0] hover:text-[#06D6A0] px-5 py-3 rounded-full transition-colors"
+                  className="inline-flex items-center justify-center gap-2 font-sans text-xs uppercase tracking-wider text-ink border border-ink/20 hover:border-brand hover:text-brand px-5 py-3 rounded-full transition-colors"
                 >
                   <span>{SERVICES_HEADER.cta}</span>
                 </Link>
@@ -432,9 +432,9 @@ export default function ServicesSection() {
         </div>
 
         {/* Swipe hint when non-pinned (mobile / short viewport) */}
-        <div className="[@media(min-width:768px)_and_(min-height:560px)]:hidden w-full px-5 sm:px-8 mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#8AA49E]">
+        <div className="[@media(min-width:768px)_and_(min-height:560px)]:hidden w-full px-5 sm:px-8 mt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ink-muted">
           <span>Swipe cards</span>
-          <span className="text-[#06D6A0] font-mono">
+          <span className="text-brand font-mono">
             01 — 0{SERVICES.length}
           </span>
         </div>

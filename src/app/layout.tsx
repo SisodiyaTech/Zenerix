@@ -21,11 +21,16 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#070A09",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#070A09" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+  ],
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('zenerix-theme');var r=document.documentElement;if(t==='light'){r.classList.remove('dark');r.classList.add('light');r.dataset.theme='light';}else{r.classList.remove('light');r.classList.add('dark');r.dataset.theme='dark';}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
@@ -105,11 +110,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${cormorantGaramond.variable} ${inter.variable} dark`}
+      data-theme="dark"
+      suppressHydrationWarning
     >
-      <body className="font-sans antialiased bg-[#070A09] text-[#E6FBF6] overflow-x-clip selection:bg-[#06D6A0]/30 selection:text-white">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="font-sans antialiased bg-canvas text-ink overflow-x-clip selection:bg-brand/30 selection:text-ink-strong">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#06D6A0] focus:text-[#070A09] focus:rounded-full focus:text-xs focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-brand focus:text-brand-ink focus:rounded-full focus:text-xs focus:font-medium"
         >
           Skip to main content
         </a>

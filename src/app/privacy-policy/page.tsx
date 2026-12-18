@@ -32,28 +32,28 @@ export default function PrivacyPolicyPage() {
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 lg:px-14">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#8AA49E] hover:text-[#06D6A0] transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink-muted hover:text-brand transition-colors mb-10"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Home
         </Link>
 
-        <header className="pb-10 mb-12 border-b border-[#E6FBF6]/10">
-          <div className="text-[11px] uppercase tracking-[0.2em] text-[#06D6A0] mb-4">
+        <header className="pb-10 mb-12 border-b border-ink/10">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-4">
             Legal Documentation
           </div>
-          <h1 className="font-serif text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[1.03] tracking-[-0.025em] text-[#E6FBF6] mb-4">
-            Privacy <em className="italic text-[#06D6A0]">Policy</em>
+          <h1 className="font-serif text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[1.03] tracking-[-0.025em] text-ink mb-4">
+            Privacy <em className="italic text-brand">Policy</em>
           </h1>
-          <p className="text-xs uppercase tracking-[0.16em] text-[#8AA49E]">
+          <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
             Last Updated: {SITE_CONFIG.lastUpdated}
           </p>
         </header>
 
-        <article className="space-y-10 text-[15px] leading-[1.8] text-[#8AA49E]">
+        <article className="space-y-10 text-[15px] leading-[1.8] text-ink-muted">
           {/* 1. Introduction */}
           <section className="space-y-4">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+            <h2 className="font-serif text-3xl font-light text-ink">
               1. Introduction
             </h2>
             <p>Welcome to Zenerix.</p>
@@ -73,8 +73,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 2. Information We Collect */}
-          <section className="space-y-5 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-5 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               2. Information We Collect
             </h2>
             <p>
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-[#E6FBF6]">
+              <h3 className="text-lg font-medium text-ink">
                 Personal Information
               </h3>
               <p>
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-[#E6FBF6]">
+              <h3 className="text-lg font-medium text-ink">
                 Technical Information
               </h3>
               <p>
@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-[#E6FBF6]">
+              <h3 className="text-lg font-medium text-ink">
                 Cookies and Tracking Technologies
               </h3>
               <p>
@@ -136,8 +136,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 3. How We Use Your Information */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               3. How We Use Your Information
             </h2>
             <p>
@@ -164,8 +164,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 4. Sharing of Information */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               4. Sharing of Information
             </h2>
             <p>
@@ -197,8 +197,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 5. Data Security */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               5. Data Security
             </h2>
             <p>
@@ -214,8 +214,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 6. Data Retention */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               6. Data Retention
             </h2>
             <p>
@@ -232,8 +232,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 7. Your Privacy Rights */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               7. Your Privacy Rights
             </h2>
             <p>Depending on the laws that apply to you, you may have the right to:</p>
@@ -262,8 +262,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 8. Third-Party Websites */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               8. Third-Party Websites
             </h2>
             <p>
@@ -279,8 +279,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 9. Children's Privacy */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               9. Children&apos;s Privacy
             </h2>
             <p>
@@ -296,8 +296,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 10. Changes to This Privacy Policy */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               10. Changes to This Privacy Policy
             </h2>
             <p>
@@ -316,8 +316,8 @@ export default function PrivacyPolicyPage() {
           </section>
 
           {/* 11. Contact Us */}
-          <section className="space-y-4 pt-6 border-t border-[#E6FBF6]/10">
-            <h2 className="font-serif text-3xl font-light text-[#E6FBF6]">
+          <section className="space-y-4 pt-6 border-t border-ink/10">
+            <h2 className="font-serif text-3xl font-light text-ink">
               11. Contact Us
             </h2>
             <p>
@@ -325,35 +325,35 @@ export default function PrivacyPolicyPage() {
               Privacy Policy or the way we handle your personal information, you
               can reach us through the following details:
             </p>
-            <div className="p-6 rounded-2xl border border-[#E6FBF6]/10 bg-[#0E1513]/80 space-y-2 text-[#E6FBF6]">
+            <div className="p-6 rounded-2xl border border-ink/10 bg-surface/85 [box-shadow:var(--card-shadow)] space-y-2 text-ink">
               <p>
-                <strong className="text-[#06D6A0] font-medium">Company:</strong>{" "}
+                <strong className="text-brand font-medium">Company:</strong>{" "}
                 {SITE_CONFIG.name}
               </p>
               <p>
-                <strong className="text-[#06D6A0] font-medium">Email:</strong>{" "}
+                <strong className="text-brand font-medium">Email:</strong>{" "}
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-[#06D6A0] underline underline-offset-4"
+                  className="hover:text-brand underline underline-offset-4"
                 >
                   {SITE_CONFIG.email}
                 </a>
               </p>
               <p>
-                <strong className="text-[#06D6A0] font-medium">Website:</strong>{" "}
+                <strong className="text-brand font-medium">Website:</strong>{" "}
                 <a
                   href={SITE_CONFIG.siteUrl}
-                  className="hover:text-[#06D6A0] underline underline-offset-4"
+                  className="hover:text-brand underline underline-offset-4"
                 >
                   {SITE_CONFIG.siteUrl}
                 </a>
               </p>
               <p>
-                <strong className="text-[#06D6A0] font-medium">Address:</strong>{" "}
+                <strong className="text-brand font-medium">Address:</strong>{" "}
                 {SITE_CONFIG.address}
               </p>
             </div>
-            <p className="pt-2 text-[#E6FBF6]">
+            <p className="pt-2 text-ink">
               Thank you for trusting Zenerix with your information.
             </p>
           </section>

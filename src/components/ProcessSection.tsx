@@ -150,19 +150,19 @@ export default function ProcessSection() {
 
   return (
     <section
-      className="py-14 sm:py-16 md:py-24 border-t border-[#E6FBF6]/10 relative"
+      className="py-14 sm:py-16 md:py-24 border-t border-ink/10 relative"
       id="process"
       ref={sectionRef}
     >
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div ref={titleRef} style={{ opacity: 0 }} className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/20 text-[0.68rem] uppercase tracking-widest text-[#06D6A0] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.68rem] uppercase tracking-widest text-brand mb-3">
             <Sparkles size={11} />
             <span>{PROCESS_DATA.badge}</span>
           </div>
-          <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-[#E6FBF6]">
+          <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-ink">
             {PROCESS_DATA.titlePrefix}{" "}
-            <em className="italic text-[#06D6A0]">
+            <em className="italic text-brand">
               {PROCESS_DATA.titleAccent}
             </em>
           </h2>
@@ -204,7 +204,7 @@ export default function ProcessSection() {
                     animateFlip(i, false);
                   }
                 }}
-                className="relative min-h-[275px] sm:min-h-[290px] xl:min-h-[310px] h-full cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#06D6A0]/60 rounded-xl sm:[&:nth-child(5)]:col-span-2 lg:[&:nth-child(5)]:col-span-1"
+                className="relative min-h-[275px] sm:min-h-[290px] xl:min-h-[310px] h-full cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 rounded-xl sm:[&:nth-child(5)]:col-span-2 lg:[&:nth-child(5)]:col-span-1"
               >
                 <div
                   ref={(el) => {
@@ -223,31 +223,31 @@ export default function ProcessSection() {
                       WebkitBackfaceVisibility: "hidden",
                       transform: "rotateY(0deg)",
                     }}
-                    className="relative w-full h-full bg-[#0E1513] border border-[#E6FBF6]/10 rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 hover:border-[#06D6A0]/35"
+                    className="theme-card-elevated relative w-full h-full bg-surface border border-ink/10 rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300 hover:border-brand/35 [box-shadow:var(--card-shadow)]"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-6">
-                        <div className="w-12 h-12 rounded-full bg-[#06D6A0]/10 border border-[#06D6A0]/30 text-[#06D6A0] font-mono text-sm font-semibold flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-brand/10 border border-brand/30 text-brand font-mono text-sm font-semibold flex items-center justify-center">
                           {step.step}
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#4D645E]">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-ink-subtle">
                           <RotateCw className="w-3 h-3" />
                           <span className="hidden sm:inline">Hover</span>
                           <span className="sm:hidden">Tap</span>
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-2xl font-light text-[#E6FBF6] mb-3">
+                      <h3 className="font-serif text-2xl font-light text-ink mb-3">
                         {step.title}
                       </h3>
-                      <p className="text-sm text-[#8AA49E] leading-relaxed">
+                      <p className="text-sm text-ink-muted leading-relaxed">
                         {step.description}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-[#E6FBF6]/8 flex items-center justify-between text-[11px] font-mono text-[#8AA49E]">
+                    <div className="pt-4 mt-4 border-t border-ink/8 flex items-center justify-between text-[11px] font-mono text-ink-muted">
                       <span>Phase {step.step}</span>
-                      <span className="text-[#06D6A0]">Details ↻</span>
+                      <span className="text-brand">Details ↻</span>
                     </div>
                   </div>
 
@@ -261,22 +261,22 @@ export default function ProcessSection() {
                       WebkitBackfaceVisibility: "hidden",
                       transform: "rotateY(180deg)",
                     }}
-                    className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#0C4137]/55 via-[#0E1513] to-[#070A09] border border-[#06D6A0]/45 rounded-xl p-5 sm:p-6 flex flex-col justify-between shadow-[0_22px_45px_-16px_rgba(6,214,160,0.28)] overflow-hidden"
+                    className="theme-process-back absolute inset-0 w-full h-full border border-brand/45 rounded-xl p-5 sm:p-6 flex flex-col justify-between [box-shadow:var(--card-shadow)] overflow-hidden"
                   >
                     <div
-                      className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full bg-[#06D6A0]/15 blur-2xl"
+                      className="pointer-events-none absolute -top-16 -right-16 w-40 h-40 rounded-full bg-brand/15 blur-2xl"
                       aria-hidden="true"
                     />
 
                     <div className="relative z-10">
                       <div className="flex items-center justify-between mb-4">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#06D6A0] font-semibold">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand font-semibold">
                           Step {step.step} • {step.title}
                         </span>
-                        <span className="w-2 h-2 rounded-full bg-[#06D6A0] shadow-[0_0_8px_#06D6A0]" />
+                        <span className="w-2 h-2 rounded-full bg-brand shadow-[0_0_8px_var(--accent)]" />
                       </div>
 
-                      <p className="text-[11px] uppercase tracking-widest text-[#8AA49E] mb-3">
+                      <p className="text-[11px] uppercase tracking-widest text-ink-muted mb-3">
                         Key Focus
                       </p>
 
@@ -284,20 +284,20 @@ export default function ProcessSection() {
                         {step.highlights.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-[13px] text-[#E6FBF6] leading-snug"
+                            className="flex items-start gap-2.5 text-[13px] text-ink leading-snug"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#06D6A0] shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
                             <span>{item}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="relative z-10 pt-3.5 mt-3 border-t border-[#06D6A0]/25">
-                      <div className="text-[10px] font-mono uppercase tracking-widest text-[#06D6A0] mb-0.5">
+                    <div className="relative z-10 pt-3.5 mt-3 border-t border-brand/25">
+                      <div className="text-[10px] font-mono uppercase tracking-widest text-brand mb-0.5">
                         Outcome
                       </div>
-                      <p className="text-xs text-[#E6FBF6] font-medium">
+                      <p className="text-xs text-ink font-medium">
                         {step.outcome}
                       </p>
                     </div>
