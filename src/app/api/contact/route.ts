@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MICROCOPY } from "@/data/zenerixData";
+import { MailerConfigError, sendContactInquiryEmail } from "@/lib/mailer";
+
+export const runtime = "nodejs";
 
 interface ContactPayload {
   fullName?: string;
@@ -22,7 +25,16 @@ function isValidPhone(phone: string): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = (await request.json()) as ContactPayload;
+    let body: ContactPayload;
+    try {
+      body = (await request.json()) as ContactPayload;
+    } catch {
+      return NextResponse.json(
+        { ok: false, message: MICROCOPY.formError },
+        { status: 400 }
+      );
+    }
+
     const fullName = (body.fullName || "").trim();
     const email = (body.email || "").trim();
     const phone = (body.phone || "").trim();
@@ -63,17 +75,34 @@ export async function POST(request: NextRequest) {
       receivedAt: new Date().toISOString(),
     };
 
-    // Structured server-side log for Vercel / Node log drains without blocking stateless execution.
     console.info("[Zenerix Inquiry]", JSON.stringify(inquiry));
+    await sendContactInquiryEmail(inquiry);
 
     return NextResponse.json(
       { ok: true, message: MICROCOPY.formSuccess },
       { status: 200 }
     );
-  } catch {
+  } catch (error) {
+    if (error instanceof MailerConfigError) {
+      console.warn("[Zenerix Mailer]", error.message);
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Email service is not configured yet. Please reach us directly via email or WhatsApp.",
+        },
+        { status: 503 }
+      );
+    }
+
+    console.error("[Zenerix Mailer Error]", error);
     return NextResponse.json(
-      { ok: false, message: MICROCOPY.formError },
-      { status: 400 }
+      {
+        ok: false,
+        message:
+          "Unable to send your message right now. Please try again shortly.",
+      },
+      { status: 502 }
     );
   }
 }
