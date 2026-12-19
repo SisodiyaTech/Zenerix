@@ -7,7 +7,7 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["500"],
   style: ["normal", "italic"],
   variable: "--font-display-inter-tight",
   display: "swap",

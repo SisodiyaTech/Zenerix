@@ -69,11 +69,11 @@ export default function FAQSection() {
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
           <div className="faq-left lg:col-span-5" style={{ opacity: 0 }}>
-            <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] uppercase tracking-widest text-brand mb-3">
+            <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] font-[300] uppercase tracking-widest text-brand mb-3">
               <Sparkles size={11} />
               <span>FAQ</span>
             </div>
-            <h2 className="font-display text-[clamp(2.15rem,5vw,3.75rem)] font-semibold tracking-tight leading-[1.08] text-ink mb-5">
+            <h2 className="font-display text-[clamp(2.15rem,5vw,3.75rem)] font-medium tracking-tight leading-[1.08] text-ink mb-5">
               Common
               <br />
               <em className="italic text-brand">Questions</em>
@@ -106,7 +106,7 @@ export default function FAQSection() {
                     }}
                     aria-expanded={isOpen}
                   >
-                    <span className="font-display text-lg sm:text-xl font-semibold text-ink group-hover:text-brand transition-colors">
+                    <span className="font-display text-lg sm:text-xl font-medium text-ink group-hover:text-brand transition-colors">
                       {item.q}
                     </span>
                     <div

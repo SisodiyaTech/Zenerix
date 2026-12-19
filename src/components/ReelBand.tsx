@@ -22,7 +22,7 @@ function ReelSet({ hidden = false }: { hidden?: boolean }) {
           key={item}
           className="flex items-center gap-12 flex-shrink-0 whitespace-nowrap"
         >
-          <span className="font-display text-xl sm:text-2xl font-semibold italic text-ink-muted tracking-tight">
+          <span className="font-display text-xl sm:text-2xl font-medium italic text-ink-muted tracking-tight">
             {item}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-brand shadow-[0_0_8px_var(--accent)] flex-shrink-0" />

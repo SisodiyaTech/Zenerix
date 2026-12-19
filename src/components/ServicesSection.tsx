@@ -131,29 +131,6 @@ export default function ServicesSection() {
 
         horizontalTriggerRef.current = scrollTween.scrollTrigger ?? null;
 
-        // Subtle horizontal parallax drift on card watermark numerals
-        gsap.utils
-          .toArray<HTMLElement>(".service-card-watermark", track)
-          .forEach((watermark) => {
-            const cardEl = watermark.closest<HTMLElement>(".service-card-item");
-            if (!cardEl) return;
-            gsap.fromTo(
-              watermark,
-              { x: 22 },
-              {
-                x: -22,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: cardEl,
-                  containerAnimation: scrollTween,
-                  start: "left right",
-                  end: "right left",
-                  scrub: true,
-                },
-              }
-            );
-          });
-
         return () => {
           horizontalTriggerRef.current = null;
         };
@@ -243,11 +220,11 @@ export default function ServicesSection() {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.65rem] uppercase tracking-widest text-brand mb-2.5">
+              <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.65rem] font-[300] uppercase tracking-widest text-brand mb-2.5">
                 <Sparkles size={11} />
                 <span>{SERVICES_HEADER.badge}</span>
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-semibold leading-[1.06] tracking-tight text-ink">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-medium leading-[1.06] tracking-tight text-ink">
                 {SERVICES_HEADER.titlePrefix}{" "}
                 <em className="italic text-brand">
                   {SERVICES_HEADER.titleAccent}
@@ -334,14 +311,6 @@ export default function ServicesSection() {
                     aria-hidden="true"
                   />
 
-                  {/* Parallax watermark numeral */}
-                  <span
-                    className="service-card-watermark pointer-events-none select-none absolute -top-3 right-5 font-display text-[5.5rem] lg:text-[6.5rem] font-semibold leading-none text-brand/[0.08] [.light_&]:text-brand/[0.14] group-hover:text-brand/[0.18] transition-colors duration-500"
-                    aria-hidden="true"
-                  >
-                    {service.number}
-                  </span>
-
                   {/* Card Header */}
                   <div className="relative z-10">
                     <div className="mb-4">
@@ -353,7 +322,7 @@ export default function ServicesSection() {
                       </div>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-[1.85rem] lg:text-[2rem] font-semibold leading-[1.12] text-ink group-hover:text-brand transition-colors duration-300 mb-2">
+                    <h3 className="font-display text-2xl sm:text-[1.85rem] lg:text-[2rem] font-medium leading-[1.12] text-ink group-hover:text-brand transition-colors duration-300 mb-2">
                       {service.title}
                     </h3>
 
@@ -401,7 +370,7 @@ export default function ServicesSection() {
                 <div className="text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
                   {CTA_SECTION.badge}
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold leading-[1.1] text-ink mb-3">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-medium leading-[1.1] text-ink mb-3">
                   {CTA_SECTION.titleLine1}{" "}
                   <em className="italic text-brand">
                     {CTA_SECTION.titleAccent}

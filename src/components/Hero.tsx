@@ -141,12 +141,12 @@ export default function Hero() {
             ref={eyebrowRef}
             style={{ opacity: 0, transform: "translateY(15px)" }}
           >
-            <span className="inline-block pb-1.5 border-b border-brand/50">
+            <span className="inline-block pb-1.5 border-b border-brand/50 font-[300]">
               {HERO_DATA.eyebrow}
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(2.15rem,5.1vw,5.25rem)] font-semibold leading-[1.02] tracking-tight text-ink mb-4 sm:mb-6">
+          <h1 className="font-display text-[clamp(2.15rem,5.1vw,5.25rem)] font-medium leading-[1.02] tracking-tight text-ink mb-4 sm:mb-6">
             <span className="block overflow-hidden pb-1">
               <span
                 ref={line1Ref}
