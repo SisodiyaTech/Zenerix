@@ -141,12 +141,12 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column — Content */}
           <div ref={leftRef} style={{ opacity: 0 }} className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.68rem] uppercase tracking-widest text-brand mb-4">
+            <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] uppercase tracking-widest text-brand mb-4">
               <Sparkles size={11} />
               <span>{ABOUT_DATA.badge}</span>
             </div>
 
-            <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-ink mb-6">
+            <h2 className="font-display text-[clamp(2.15rem,5vw,3.75rem)] font-semibold tracking-tight leading-[1.08] text-ink mb-6">
               {ABOUT_DATA.titlePrefix}
               <br />
               <em className="italic text-brand">
@@ -165,7 +165,7 @@ export default function AboutSection() {
             </div>
 
             <div className="p-5 bg-surface [.light_&]:bg-[#D1F3DD]/40 border border-ink/12 border-l-[3px] border-l-brand [.light_&]:border-l-[#1BC88C] rounded-r-lg [box-shadow:var(--card-shadow)]">
-              <p className="font-serif text-lg sm:text-xl italic text-ink">
+              <p className="font-display text-lg sm:text-xl font-semibold italic text-ink">
                 {ABOUT_DATA.signature}
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function AboutSection() {
               </picture>
               <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 bg-gradient-to-t from-[#070A09] via-[#070A09]/80 [.light_&]:from-[#1A1A1A] [.light_&]:via-[#1A1A1A]/85 to-transparent flex justify-between items-end gap-3">
                 <div className="min-w-0">
-                  <div className="font-serif text-lg sm:text-xl font-normal text-white">
+                  <div className="font-display text-lg sm:text-xl font-semibold text-white">
                     ZENERIX
                   </div>
                   <div className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-widest text-[#06D6A0] [.light_&]:text-[#1BC88C]">

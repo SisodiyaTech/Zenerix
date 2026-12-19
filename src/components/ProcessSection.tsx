@@ -156,11 +156,11 @@ export default function ProcessSection() {
     >
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div ref={titleRef} style={{ opacity: 0 }} className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.68rem] uppercase tracking-widest text-brand mb-3">
+          <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] uppercase tracking-widest text-brand mb-3">
             <Sparkles size={11} />
             <span>{PROCESS_DATA.badge}</span>
           </div>
-          <h2 className="font-serif text-[clamp(2.15rem,5vw,3.75rem)] font-light tracking-tight leading-[1.08] text-ink">
+          <h2 className="font-display text-[clamp(2.15rem,5vw,3.75rem)] font-semibold tracking-tight leading-[1.08] text-ink">
             {PROCESS_DATA.titlePrefix}{" "}
             <em className="italic text-brand">
               {PROCESS_DATA.titleAccent}
@@ -237,7 +237,7 @@ export default function ProcessSection() {
                         </span>
                       </div>
 
-                      <h3 className="font-serif text-2xl font-light text-ink mb-3">
+                      <h3 className="font-display text-2xl font-semibold text-ink mb-3">
                         {step.title}
                       </h3>
                       <p className="text-sm text-ink-muted leading-relaxed">

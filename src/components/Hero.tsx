@@ -141,13 +141,12 @@ export default function Hero() {
             ref={eyebrowRef}
             style={{ opacity: 0, transform: "translateY(15px)" }}
           >
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-brand/10 border border-brand/25 [.light_&]:bg-[#D1F3DD]/75 [.light_&]:border-[#1BC88C]/45 [.light_&]:shadow-[0_2px_12px_rgba(26,26,26,0.06)] rounded-full backdrop-blur-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand [.light_&]:bg-[#1BC88C] shadow-[0_0_8px_var(--accent)] animate-pulse shrink-0" />
-              <span>{HERO_DATA.eyebrow}</span>
-            </div>
+            <span className="inline-block pb-1.5 border-b border-brand/50">
+              {HERO_DATA.eyebrow}
+            </span>
           </div>
 
-          <h1 className="font-serif text-[clamp(2.15rem,5.1vw,5.25rem)] font-light leading-[0.98] tracking-tight text-ink mb-4 sm:mb-6">
+          <h1 className="font-display text-[clamp(2.15rem,5.1vw,5.25rem)] font-semibold leading-[1.02] tracking-tight text-ink mb-4 sm:mb-6">
             <span className="block overflow-hidden pb-1">
               <span
                 ref={line1Ref}

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import ClientShell from "@/components/ClientShell";
 import StructuredData from "@/components/StructuredData";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
-const cormorantGaramond = Cormorant_Garamond({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["600"],
   style: ["normal", "italic"],
-  variable: "--font-serif-garamond",
+  variable: "--font-display-inter-tight",
   display: "swap",
 });
 
@@ -109,7 +109,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${inter.variable} dark`}
+      className={`${interTight.variable} ${inter.variable} dark`}
       data-theme="dark"
       suppressHydrationWarning
     >

@@ -243,11 +243,11 @@ export default function ServicesSection() {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-[0.65rem] uppercase tracking-widest text-brand mb-2.5">
+              <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.65rem] uppercase tracking-widest text-brand mb-2.5">
                 <Sparkles size={11} />
                 <span>{SERVICES_HEADER.badge}</span>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-light leading-[1.06] tracking-tight text-ink">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] xl:text-[3.5rem] font-semibold leading-[1.06] tracking-tight text-ink">
                 {SERVICES_HEADER.titlePrefix}{" "}
                 <em className="italic text-brand">
                   {SERVICES_HEADER.titleAccent}
@@ -279,7 +279,7 @@ export default function ServicesSection() {
                         onClick={() => scrollToCard(idx)}
                         className={`px-2.5 py-1 rounded-full font-mono text-[11px] tracking-wider border transition-all duration-300 cursor-pointer ${
                           isActive
-                            ? "bg-brand text-brand-ink border-brand [.light_&]:bg-[#1BC88C] [.light_&]:text-[#1A1A1A] [.light_&]:border-[#1BC88C] font-semibold"
+                            ? "bg-brand text-brand-ink border-brand [.light_&]:bg-[#1BC88C] [.light_&]:text-[#222222] [.light_&]:border-[#1BC88C] font-semibold"
                             : "bg-surface text-ink-muted border-ink/10 hover:border-brand/40 hover:text-ink"
                         }`}
                       >
@@ -336,7 +336,7 @@ export default function ServicesSection() {
 
                   {/* Parallax watermark numeral */}
                   <span
-                    className="service-card-watermark pointer-events-none select-none absolute -top-3 right-5 font-serif text-[5.5rem] lg:text-[6.5rem] font-light leading-none text-brand/[0.08] [.light_&]:text-brand/[0.14] group-hover:text-brand/[0.18] transition-colors duration-500"
+                    className="service-card-watermark pointer-events-none select-none absolute -top-3 right-5 font-display text-[5.5rem] lg:text-[6.5rem] font-semibold leading-none text-brand/[0.08] [.light_&]:text-brand/[0.14] group-hover:text-brand/[0.18] transition-colors duration-500"
                     aria-hidden="true"
                   >
                     {service.number}
@@ -353,7 +353,7 @@ export default function ServicesSection() {
                       </div>
                     </div>
 
-                    <h3 className="font-serif text-2xl sm:text-[1.85rem] lg:text-[2rem] font-light leading-[1.12] text-ink group-hover:text-brand transition-colors duration-300 mb-2">
+                    <h3 className="font-display text-2xl sm:text-[1.85rem] lg:text-[2rem] font-semibold leading-[1.12] text-ink group-hover:text-brand transition-colors duration-300 mb-2">
                       {service.title}
                     </h3>
 
@@ -401,7 +401,7 @@ export default function ServicesSection() {
                 <div className="text-[10px] uppercase tracking-[0.2em] text-brand mb-3">
                   {CTA_SECTION.badge}
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.1rem] font-light leading-[1.1] text-ink mb-3">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-semibold leading-[1.1] text-ink mb-3">
                   {CTA_SECTION.titleLine1}{" "}
                   <em className="italic text-brand">
                     {CTA_SECTION.titleAccent}

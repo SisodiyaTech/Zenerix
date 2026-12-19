@@ -334,12 +334,12 @@ export default function ContactSection() {
           />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(6,214,160,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-          <div className="relative z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/10 [.light_&]:bg-[#D1F3DD]/80 border border-brand/25 [.light_&]:border-[#1BC88C]/45 [.light_&]:shadow-[0_2px_10px_rgba(26,26,26,0.06)] text-[0.7rem] uppercase tracking-widest text-brand mb-5">
+          <div className="relative z-10 inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.7rem] uppercase tracking-widest text-brand mb-5">
             <Sparkles size={12} />
             <span>{CTA_SECTION.badge}</span>
           </div>
 
-          <h2 className="relative z-10 font-serif text-[clamp(2.2rem,5.5vw,4.5rem)] font-light tracking-tight leading-[1.08] text-ink mb-4">
+          <h2 className="relative z-10 font-display text-[clamp(2.2rem,5.5vw,4.5rem)] font-semibold tracking-tight leading-[1.08] text-ink mb-4">
             {CTA_SECTION.titleLine1}
             <br />
             <em className="italic text-brand">{CTA_SECTION.titleAccent}</em>
@@ -419,7 +419,7 @@ export default function ContactSection() {
               Start a Project
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
+              className="relative z-10 font-display text-2xl font-semibold text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               WhatsApp Direct
@@ -482,7 +482,7 @@ export default function ContactSection() {
               Direct Email
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
+              className="relative z-10 font-display text-2xl font-semibold text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               Project Inquiry
@@ -537,7 +537,7 @@ export default function ContactSection() {
               Social Channels
             </span>
             <h3
-              className="relative z-10 font-serif text-2xl font-normal text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
+              className="relative z-10 font-display text-2xl font-semibold text-ink group-hover:text-ink-strong transition-colors duration-300 mb-2"
               style={{ transform: "translateZ(18px)" }}
             >
               Connect Online

@@ -37,7 +37,7 @@ export default function WorkPage() {
             <span className="w-6 h-[1px] bg-brand/60" />
             {MICROCOPY.portfolioLabel}
           </div>
-          <h1 className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] font-light leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
+          <h1 className="font-display text-[clamp(2.4rem,5.5vw,5rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
             Digital craft built around{" "}
             <em className="italic text-brand">real momentum.</em>
           </h1>
@@ -66,7 +66,7 @@ export default function WorkPage() {
                   </span>
                 </div>
 
-                <h2 className="font-serif text-3xl font-light text-ink group-hover:text-brand transition-colors mb-3">
+                <h2 className="font-display text-3xl font-semibold text-ink group-hover:text-brand transition-colors mb-3">
                   {service.title}
                 </h2>
                 <p className="text-[14px] leading-relaxed text-ink-muted mb-6">
@@ -96,7 +96,7 @@ export default function WorkPage() {
               <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-6">
                 {CTA_SECTION.badge}
               </div>
-              <h2 className="font-serif text-3xl font-light text-ink mb-3">
+              <h2 className="font-display text-3xl font-semibold text-ink mb-3">
                 {CTA_SECTION.titleLine1}{" "}
                 <em className="italic text-brand">
                   {CTA_SECTION.titleAccent}
@@ -120,7 +120,7 @@ export default function WorkPage() {
               <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-3">
                 {PROCESS_DATA.badge}
               </div>
-              <h2 className="font-serif text-3xl md:text-4xl font-light text-ink">
+              <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink">
                 {PROCESS_DATA.titlePrefix}{" "}
                 <em className="italic text-brand">
                   {PROCESS_DATA.titleAccent}
@@ -145,7 +145,7 @@ export default function WorkPage() {
                 <div className="text-[11px] tracking-[0.2em] text-brand mb-2">
                   {step.step}
                 </div>
-                <h3 className="font-serif text-2xl font-light text-ink mb-2">
+                <h3 className="font-display text-2xl font-semibold text-ink mb-2">
                   {step.title}
                 </h3>
                 <p className="text-xs leading-relaxed text-ink-muted">

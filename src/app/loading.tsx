@@ -3,7 +3,7 @@ import { MICROCOPY } from "@/data/zenerixData";
 export default function Loading() {
   return (
     <div className="min-h-screen bg-canvas text-ink flex flex-col items-center justify-center px-6">
-      <div className="font-serif text-2xl sm:text-3xl font-light tracking-tight text-ink mb-3">
+      <div className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-ink mb-3">
         {MICROCOPY.loadingScreen}
       </div>
       <div className="text-[10px] uppercase tracking-[0.28em] text-brand mb-6">

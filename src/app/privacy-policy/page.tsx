@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-4">
             Legal Documentation
           </div>
-          <h1 className="font-serif text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[1.03] tracking-[-0.025em] text-ink mb-4">
+          <h1 className="font-display text-[clamp(2.8rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.025em] text-ink mb-4">
             Privacy <em className="italic text-brand">Policy</em>
           </h1>
           <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
         <article className="space-y-10 text-[15px] leading-[1.8] text-ink-muted">
           {/* 1. Introduction */}
           <section className="space-y-4">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               1. Introduction
             </h2>
             <p>Welcome to Zenerix.</p>
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 2. Information We Collect */}
           <section className="space-y-5 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               2. Information We Collect
             </h2>
             <p>
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
             </p>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-ink">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Personal Information
               </h3>
               <p>
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-ink">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Technical Information
               </h3>
               <p>
@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-lg font-medium text-ink">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 Cookies and Tracking Technologies
               </h3>
               <p>
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 3. How We Use Your Information */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               3. How We Use Your Information
             </h2>
             <p>
@@ -165,7 +165,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 4. Sharing of Information */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               4. Sharing of Information
             </h2>
             <p>
@@ -198,7 +198,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 5. Data Security */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               5. Data Security
             </h2>
             <p>
@@ -215,7 +215,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 6. Data Retention */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               6. Data Retention
             </h2>
             <p>
@@ -233,7 +233,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 7. Your Privacy Rights */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               7. Your Privacy Rights
             </h2>
             <p>Depending on the laws that apply to you, you may have the right to:</p>
@@ -263,7 +263,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 8. Third-Party Websites */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               8. Third-Party Websites
             </h2>
             <p>
@@ -280,7 +280,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 9. Children's Privacy */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               9. Children&apos;s Privacy
             </h2>
             <p>
@@ -297,7 +297,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 10. Changes to This Privacy Policy */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               10. Changes to This Privacy Policy
             </h2>
             <p>
@@ -317,7 +317,7 @@ export default function PrivacyPolicyPage() {
 
           {/* 11. Contact Us */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               11. Contact Us
             </h2>
             <p>

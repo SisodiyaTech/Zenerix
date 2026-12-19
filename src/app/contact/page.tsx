@@ -39,7 +39,7 @@ export default function ContactPage() {
               {CONTACT_PAGE_COPY.badge}
             </div>
 
-            <h1 className="font-serif text-[clamp(2.4rem,5vw,4.6rem)] font-light leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
+            <h1 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
               {CONTACT_PAGE_COPY.headline}
             </h1>
 
@@ -51,7 +51,7 @@ export default function ContactPage() {
 
             <div className="p-5 sm:p-7 rounded-2xl border border-ink/10 bg-surface/90 space-y-6 [box-shadow:var(--card-shadow)]">
               <div>
-                <h2 className="font-serif text-2xl font-light text-ink mb-2">
+                <h2 className="font-display text-2xl font-semibold text-ink mb-2">
                   {CONTACT_PAGE_COPY.directHeading}
                 </h2>
                 <p className="text-xs leading-relaxed text-ink-muted">

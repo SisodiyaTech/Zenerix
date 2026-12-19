@@ -42,7 +42,7 @@ export default function TermsOfServicePage() {
           <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-4">
             Legal Documentation
           </div>
-          <h1 className="font-serif text-[clamp(2.8rem,5vw,4.5rem)] font-light leading-[1.03] tracking-[-0.025em] text-ink mb-4">
+          <h1 className="font-display text-[clamp(2.8rem,5vw,4.5rem)] font-semibold leading-[1.03] tracking-[-0.025em] text-ink mb-4">
             Terms of <em className="italic text-brand">Service</em>
           </h1>
           <p className="text-xs uppercase tracking-[0.16em] text-ink-muted">
@@ -53,7 +53,7 @@ export default function TermsOfServicePage() {
         <article className="space-y-10 text-[15px] leading-[1.8] text-ink-muted">
           {/* 1. Introduction */}
           <section className="space-y-4">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               1. Introduction
             </h2>
             <p>Welcome to Zenerix.</p>
@@ -78,7 +78,7 @@ export default function TermsOfServicePage() {
 
           {/* 2. Our Services */}
           <section className="space-y-5 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               2. Our Services
             </h2>
             <p>
@@ -88,7 +88,7 @@ export default function TermsOfServicePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-5 rounded-xl border border-ink/10 bg-surface/80 [box-shadow:var(--card-shadow)]">
-                <h3 className="text-base font-medium text-ink mb-3">
+                <h3 className="font-display text-base font-semibold text-ink mb-3">
                   Technology Solutions
                 </h3>
                 <ul className="list-disc pl-5 space-y-1 text-sm">
@@ -99,7 +99,7 @@ export default function TermsOfServicePage() {
               </div>
 
               <div className="p-5 rounded-xl border border-ink/10 bg-surface/80 [box-shadow:var(--card-shadow)]">
-                <h3 className="text-base font-medium text-ink mb-3">
+                <h3 className="font-display text-base font-semibold text-ink mb-3">
                   Digital Marketing
                 </h3>
                 <ul className="list-disc pl-5 space-y-1 text-sm">
@@ -111,7 +111,7 @@ export default function TermsOfServicePage() {
               </div>
 
               <div className="p-5 rounded-xl border border-ink/10 bg-surface/80 [box-shadow:var(--card-shadow)]">
-                <h3 className="text-base font-medium text-ink mb-3">
+                <h3 className="font-display text-base font-semibold text-ink mb-3">
                   Creative &amp; Branding
                 </h3>
                 <ul className="list-disc pl-5 space-y-1 text-sm">
@@ -123,7 +123,7 @@ export default function TermsOfServicePage() {
               </div>
 
               <div className="p-5 rounded-xl border border-ink/10 bg-surface/80 [box-shadow:var(--card-shadow)]">
-                <h3 className="text-base font-medium text-ink mb-3">
+                <h3 className="font-display text-base font-semibold text-ink mb-3">
                   AI &amp; Automation
                 </h3>
                 <ul className="list-disc pl-5 space-y-1 text-sm">
@@ -135,7 +135,7 @@ export default function TermsOfServicePage() {
             </div>
 
             <div className="p-5 rounded-xl border border-ink/10 bg-surface/80 [box-shadow:var(--card-shadow)]">
-              <h3 className="text-base font-medium text-ink mb-3">
+              <h3 className="font-display text-base font-semibold text-ink mb-3">
                 Video Production &amp; Editing
               </h3>
               <ul className="list-disc pl-5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
@@ -160,7 +160,7 @@ export default function TermsOfServicePage() {
 
           {/* 3. Project Agreements */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               3. Project Agreements
             </h2>
             <p>
@@ -183,7 +183,7 @@ export default function TermsOfServicePage() {
 
           {/* 4. Payments and Pricing */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               4. Payments and Pricing
             </h2>
             <p>
@@ -217,7 +217,7 @@ export default function TermsOfServicePage() {
 
           {/* 5. Revisions and Modifications */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               5. Revisions and Modifications
             </h2>
             <p>
@@ -237,7 +237,7 @@ export default function TermsOfServicePage() {
 
           {/* 6. Client Responsibilities */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               6. Client Responsibilities
             </h2>
             <p>To help projects run smoothly, clients agree to:</p>
@@ -272,7 +272,7 @@ export default function TermsOfServicePage() {
 
           {/* 7. Intellectual Property Rights */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               7. Intellectual Property Rights
             </h2>
             <p>Unless otherwise agreed in writing, the following conditions apply:</p>
@@ -305,7 +305,7 @@ export default function TermsOfServicePage() {
 
           {/* 8. Third-Party Services and Tools */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               8. Third-Party Services and Tools
             </h2>
             <p>
@@ -330,7 +330,7 @@ export default function TermsOfServicePage() {
 
           {/* 9. AI-Generated Content */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               9. AI-Generated Content
             </h2>
             <p>
@@ -355,7 +355,7 @@ export default function TermsOfServicePage() {
 
           {/* 10. Confidentiality */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               10. Confidentiality
             </h2>
             <p>
@@ -378,7 +378,7 @@ export default function TermsOfServicePage() {
 
           {/* 11. Project Delays and Cancellation */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               11. Project Delays and Cancellation
             </h2>
             <p>
@@ -403,7 +403,7 @@ export default function TermsOfServicePage() {
 
           {/* 12. Limitation of Liability */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               12. Limitation of Liability
             </h2>
             <p>
@@ -425,7 +425,7 @@ export default function TermsOfServicePage() {
 
           {/* 13. Prohibited Use */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               13. Prohibited Use
             </h2>
             <p>When using our website and services, you agree not to:</p>
@@ -458,7 +458,7 @@ export default function TermsOfServicePage() {
 
           {/* 14. Website Availability */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               14. Website Availability
             </h2>
             <p>
@@ -477,7 +477,7 @@ export default function TermsOfServicePage() {
 
           {/* 15. Changes to These Terms */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               15. Changes to These Terms
             </h2>
             <p>
@@ -498,7 +498,7 @@ export default function TermsOfServicePage() {
 
           {/* 16. Governing Law and Jurisdiction */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               16. Governing Law and Jurisdiction
             </h2>
             <p>These Terms of Service are governed by the laws of India.</p>
@@ -512,7 +512,7 @@ export default function TermsOfServicePage() {
 
           {/* 17. Contact Information */}
           <section className="space-y-4 pt-6 border-t border-ink/10">
-            <h2 className="font-serif text-3xl font-light text-ink">
+            <h2 className="font-display text-3xl font-semibold text-ink">
               17. Contact Information
             </h2>
             <p>

@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="text-[11px] uppercase tracking-[0.22em] text-brand mb-5">
         404 — Page Not Found
       </div>
-      <h1 className="font-serif text-[clamp(2.8rem,6vw,5.2rem)] font-light leading-[1.03] tracking-[-0.025em] text-ink max-w-3xl mb-6">
+      <h1 className="font-display text-[clamp(2.8rem,6vw,5.2rem)] font-semibold leading-[1.03] tracking-[-0.025em] text-ink max-w-3xl mb-6">
         {MICROCOPY.notFoundHeading}
       </h1>
       <p className="text-[15.5px] leading-relaxed text-ink-muted max-w-md mb-10">

@@ -110,7 +110,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <span className="w-6 h-[1px] bg-brand/60" />
               Service {service.number} — {MICROCOPY.servicesLabel}
             </div>
-            <h1 className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] font-light leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
+            <h1 className="font-display text-[clamp(2.4rem,5.5vw,5rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-ink mb-5 sm:mb-6">
               {service.title}
             </h1>
             <p className="text-[15px] sm:text-[16px] md:text-[18px] leading-relaxed text-ink-muted max-w-2xl mb-8 sm:mb-10">
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-3">
               {WHY_ZENERIX.badge}
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl font-light text-ink mb-4">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-4">
               {WHY_ZENERIX.titlePrefix}{" "}
               <em className="italic text-brand">
                 {WHY_ZENERIX.titleAccent}
@@ -178,7 +178,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     {point.number}
                   </span>
                   <div>
-                    <h3 className="text-sm font-medium text-ink mb-1">
+                    <h3 className="font-display text-sm font-semibold text-ink mb-1">
                       {point.title}
                     </h3>
                     <p className="text-xs leading-relaxed text-ink-muted">
@@ -194,7 +194,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-3">
               {PROCESS_DATA.badge}
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl font-light text-ink mb-8">
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-8">
               {PROCESS_DATA.titlePrefix}{" "}
               <em className="italic text-brand">
                 {PROCESS_DATA.titleAccent}
@@ -210,7 +210,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     {step.step}
                   </div>
                   <div>
-                    <h3 className="font-serif text-2xl font-light text-ink mb-1">
+                    <h3 className="font-display text-2xl font-semibold text-ink mb-1">
                       {step.title}
                     </h3>
                     <p className="text-[13.5px] leading-relaxed text-ink-muted">
@@ -228,7 +228,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           <div className="text-[11px] uppercase tracking-[0.2em] text-brand mb-4">
             More Capabilities
           </div>
-          <h2 className="font-serif text-3xl font-light text-ink mb-8">
+          <h2 className="font-display text-3xl font-semibold text-ink mb-8">
             Explore other Zenerix disciplines
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -244,7 +244,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-brand transition-colors" />
                 </div>
-                <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brand transition-colors mb-2">
+                <h3 className="font-display text-2xl font-semibold text-ink group-hover:text-brand transition-colors mb-2">
                   {other.title}
                 </h3>
                 <p className="text-xs leading-relaxed text-ink-muted line-clamp-3">

@@ -253,7 +253,7 @@ export default function Navbar() {
             key={link.label}
             href={link.to}
             onClick={(e) => handleNavClick(e, link)}
-            className="font-serif text-3xl font-light tracking-wide text-ink hover:text-brand transition-colors"
+            className="font-display text-3xl font-semibold tracking-tight text-ink hover:text-brand transition-colors"
           >
             {link.label}
           </Link>
