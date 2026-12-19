@@ -10,12 +10,11 @@ export interface ZenerixService {
 }
 
 export const HERO_DATA = {
-  eyebrow: "Technology. Creativity. Possibilities.",
-  line1: "Ideas deserve more",
-  line2Prefix: "than just",
-  line2Accent: "execution.",
+  line1: "Ideas deserve",
+  line2: "more than just",
+  line3Accent: "execution.",
   supporting:
-    "We combine technology, creativity, AI, and digital marketing to build powerful websites, create impactful content, and deliver smart digital solutions that grow your business.\nIs this conversation helpful so far?",
+    "We combine technology, creativity, AI, and digital marketing to build powerful websites, create impactful content, and deliver smart digital solutions that grow your business.",
   primaryCta: "Let's Work Together",
   secondaryCta: "Explore Our Services",
 };

@@ -45,7 +45,6 @@
 
   --body-glow-1: rgba(12, 65, 55, 0.25);
   --body-glow-2: rgba(6, 214, 160, 0.04);
-  --hero-glow: radial-gradient(ellipse at 40% 70%, #0c4137 0%, #070a09 65%);
   --hero-logo-aura: radial-gradient(
     circle at 50% 50%,
     rgba(6, 214, 160, 0.16),
@@ -112,11 +111,6 @@ html.light {
 
   --body-glow-1: rgba(209, 243, 221, 0.72);
   --body-glow-2: rgba(27, 200, 140, 0.1);
-  --hero-glow: radial-gradient(
-    ellipse at 32% 62%,
-    rgba(209, 243, 221, 0.78) 0%,
-    #ffffff 64%
-  );
   --hero-logo-aura: radial-gradient(
     circle at 50% 50%,
     rgba(27, 200, 140, 0.3),
@@ -239,38 +233,6 @@ html.light {
 }
 
 /* Theme Utility Surfaces & Brand Assets */
-.theme-hero-video {
-  opacity: 0.6;
-}
-
-html.light .theme-hero-video {
-  opacity: 0.75;
-  filter: brightness(1.12);
-}
-
-.theme-hero-scrim {
-  background:
-    radial-gradient(
-      circle at 50% 45%,
-      rgba(7, 10, 9, 0.32) 0%,
-      rgba(7, 10, 9, 0.72) 80%
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(7, 10, 9, 0.45) 0%,
-      transparent 28%,
-      rgba(7, 10, 9, 0.92) 100%
-    );
-}
-
-html.light .theme-hero-scrim {
-  background: radial-gradient(
-    ellipse 62% 52% at 50% 48%,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(242, 251, 245, 0.24) 58%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
-}
 
 html.light body {
   font-weight: 400;
@@ -297,27 +259,6 @@ html.light .zenerix-brand-img[src*="logo-wordmark"] {
     drop-shadow(0 1px 2px rgba(26, 26, 26, 0.12));
 }
 
-.theme-hero-grid {
-  opacity: 0;
-}
-
-html.light .theme-hero-grid {
-  opacity: 1;
-  background-image:
-    linear-gradient(to right, rgba(90, 104, 98, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(90, 104, 98, 0.09) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(
-    ellipse 75% 70% at 50% 42%,
-    black 25%,
-    transparent 82%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 75% 70% at 50% 42%,
-    black 25%,
-    transparent 82%
-  );
-}
 
 
 html.light .theme-cta-btn {
