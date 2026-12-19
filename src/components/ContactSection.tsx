@@ -334,7 +334,7 @@ export default function ContactSection() {
           />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(6,214,160,0.12)_0%,transparent_70%)] pointer-events-none" />
 
-          <div className="relative z-10 inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.7rem] font-[300] uppercase tracking-widest text-brand mb-5">
+          <div className="relative z-10 inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.7rem] font-semibold uppercase tracking-widest text-brand mb-5">
             <Sparkles size={12} />
             <span>{CTA_SECTION.badge}</span>
           </div>

@@ -220,7 +220,7 @@ export default function ServicesSection() {
         >
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.65rem] font-[300] uppercase tracking-widest text-brand mb-2.5">
+              <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.65rem] font-semibold uppercase tracking-widest text-brand mb-2.5">
                 <Sparkles size={11} />
                 <span>{SERVICES_HEADER.badge}</span>
               </div>

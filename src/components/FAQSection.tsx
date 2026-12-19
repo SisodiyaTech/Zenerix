@@ -69,7 +69,7 @@ export default function FAQSection() {
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
           <div className="faq-left lg:col-span-5" style={{ opacity: 0 }}>
-            <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] font-[300] uppercase tracking-widest text-brand mb-3">
+            <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] font-semibold uppercase tracking-widest text-brand mb-3">
               <Sparkles size={11} />
               <span>FAQ</span>
             </div>

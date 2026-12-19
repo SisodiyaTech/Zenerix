@@ -156,7 +156,7 @@ export default function ProcessSection() {
     >
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div ref={titleRef} style={{ opacity: 0 }} className="mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] font-[300] uppercase tracking-widest text-brand mb-3">
+          <div className="inline-flex items-center gap-2 pb-1.5 border-b border-brand/50 text-[0.68rem] font-semibold uppercase tracking-widest text-brand mb-3">
             <Sparkles size={11} />
             <span>{PROCESS_DATA.badge}</span>
           </div>
