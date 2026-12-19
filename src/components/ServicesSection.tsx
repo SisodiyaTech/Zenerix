@@ -368,7 +368,7 @@ export default function ServicesSection() {
                       {service.items.map((item) => (
                         <span
                           key={item}
-                          className="text-[11px] sm:text-xs text-ink/90 bg-surface-alt border border-ink/10 group-hover:border-brand/25 px-2.5 py-1 rounded-md transition-colors"
+                          className="text-[11px] sm:text-xs text-ink/90 [.light_&]:text-ink bg-surface-alt border border-ink/10 group-hover:border-brand/25 px-2.5 py-1 rounded-md transition-colors"
                         >
                           {item}
                         </span>

@@ -154,7 +154,7 @@ export default function AboutSection() {
               </em>
             </h2>
 
-            <p className="text-base sm:text-lg text-ink/90 font-normal leading-relaxed mb-5">
+            <p className="text-base sm:text-lg text-ink/90 [.light_&]:text-ink font-normal leading-relaxed mb-5">
               {ABOUT_DATA.lead}
             </p>
 
